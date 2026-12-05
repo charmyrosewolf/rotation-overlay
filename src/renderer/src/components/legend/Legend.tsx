@@ -1,6 +1,5 @@
 import { pop } from '../../App.css'
 import { GAMES } from '../../data/games'
-import { cx } from '../../styles/cx'
 import { ActionChip } from '../rotation/ActionChip'
 import * as styles from './Legend.css'
 
@@ -12,7 +11,7 @@ export function Legend({ game, open, onToggle }: Props) {
     <div className={styles.legend}>
       <button
         type="button"
-        className={cx(pop, styles.toggle)}
+        className={pop}
         title={open ? 'hide the key legend' : 'show the key legend'}
         aria-expanded={open}
         onClick={onToggle}
