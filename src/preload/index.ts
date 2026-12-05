@@ -6,6 +6,7 @@ const api: OverlayApi = {
   fit: (height) => ipcRenderer.send(IPC.fit, height),
   rotations: {
     list: () => ipcRenderer.invoke(IPC.rotationsList),
+    openFolder: () => ipcRenderer.send(IPC.rotationsOpenFolder),
     onChange(cb) {
       // wrapped so the event object never crosses the bridge, and so off() has a handle
       const listener = (_e: IpcRendererEvent, files: RawFile[]) => cb(files)

@@ -39,7 +39,8 @@ the app's user-data folder (`%APPDATA%\rotation-overlay\rotations` on Windows), 
 creates on start with the same game folders. Put your own files there, laid out the same way. A
 file there for the same team as a starter one (same members, in any order) replaces the starter
 team, even if your file has an error. Two files for one team in the same folder are reported as
-an error, and only the first is used.
+an error, and only the first is used. In the app, the "📂 My rotations" button at the bottom of
+the picker opens your folder.
 
 ```json
 {

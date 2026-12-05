@@ -35,6 +35,9 @@ function PopOut() {
   )
 }
 
+// only the app can open a folder
+const openFolder = () => window.overlay?.rotations.openFolder()
+
 function barTitle(shown: Shown): ReactNode {
   switch (shown.screen) {
     case 'rotation': {
@@ -100,7 +103,12 @@ export function App() {
         {shown.screen === 'games' && (
           <>
             {pickerTop}
-            <GameList games={shown.games} other={shown.other} onPick={pickGame} />
+            <GameList
+              games={shown.games}
+              other={shown.other}
+              onPick={pickGame}
+              onOpenFolder={appMode ? openFolder : undefined}
+            />
           </>
         )}
         {shown.screen === 'teams' && (
@@ -111,6 +119,7 @@ export function App() {
               activeTeamId={shown.activeTeamId}
               onPick={pickTeam}
               onBack={shown.canBack ? back : undefined}
+              onOpenFolder={appMode ? openFolder : undefined}
             />
           </>
         )}

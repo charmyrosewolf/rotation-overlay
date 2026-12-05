@@ -185,6 +185,31 @@ describe('TeamList', () => {
   })
 })
 
+describe('open folder button', () => {
+  const button = () => screen.queryByRole('button', { name: '📂 My rotations' })
+
+  it.each([
+    ['GameList', (onOpenFolder?: () => void) => (
+      <GameList games={[genshin, wuwa]} other={[]} onPick={noop} onOpenFolder={onOpenFolder} />
+    )],
+    ['TeamList', (onOpenFolder?: () => void) => (
+      <TeamList group={wuwa} onPick={noop} onOpenFolder={onOpenFolder} />
+    )],
+    ['empty state', (onOpenFolder?: () => void) => (
+      <GameList games={[]} other={[]} onPick={noop} onOpenFolder={onOpenFolder} />
+    )]
+  ])('%s: absent without the prop, present with it, and a click calls it once', async (_n, ui) => {
+    const { unmount } = render(ui())
+    expect(button()).not.toBeInTheDocument()
+    unmount()
+    const onOpen = vi.fn()
+    render(ui(onOpen))
+    expect(button()).toHaveAttribute('title', 'open the folder your own rotations live in')
+    await userEvent.click(button()!)
+    expect(onOpen).toHaveBeenCalledTimes(1)
+  })
+})
+
 describe('BackButton', () => {
   it('is a button titled back to the picker, showing a chevron', () => {
     render(<BackButton errorCount={0} onClick={noop} />)

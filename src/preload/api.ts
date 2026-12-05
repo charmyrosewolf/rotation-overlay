@@ -8,5 +8,9 @@ export type RawFile = { file: string; text: string; source: Source }
 
 export type OverlayApi = {
   fit(height: number): void
-  rotations: { list(): Promise<RawFile[]>; onChange(cb: (files: RawFile[]) => void): () => void }
+  rotations: {
+    list(): Promise<RawFile[]>
+    onChange(cb: (files: RawFile[]) => void): () => void
+    openFolder(): void
+  }
 }

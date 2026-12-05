@@ -4,6 +4,9 @@ import { vars } from '../../styles/theme.css'
 // csstype has no -webkit-app-region, hence the cast
 const noDrag = { WebkitAppRegion: 'no-drag' } as CSSProperties
 
+// sits at the left of a list instead of stretching across it
+export const folder = style({ alignSelf: 'flex-start' })
+
 export const picker = style({ display: 'flex', flexDirection: 'column', gap: vars.gap })
 
 export const item = style({

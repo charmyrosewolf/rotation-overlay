@@ -335,6 +335,24 @@ describe('App modes', () => {
   })
 })
 
+describe('App open folder', () => {
+  const folderButton = () => screen.queryByRole('button', { name: '📂 My rotations' })
+
+  it('in a browser: no button', async () => {
+    await mountApp()
+    expect(folderButton()).not.toBeInTheDocument()
+  })
+
+  it('in the app: on the games and the teams screen, and a click opens the folder', async () => {
+    const { overlay } = stubOverlay([alpha, skirk])
+    await mountApp()
+    await userEvent.click(folderButton()!)
+    expect(overlay.rotations.openFolder).toHaveBeenCalledTimes(1)
+    await pick(/Wuthering Waves/)
+    expect(folderButton()).toBeInTheDocument()
+  })
+})
+
 describe('App collapse', () => {
   const bar = () => screen.getByTitle('expand').parentElement!
   const collapse = () => userEvent.click(screen.getByTitle('collapse to a bar'))

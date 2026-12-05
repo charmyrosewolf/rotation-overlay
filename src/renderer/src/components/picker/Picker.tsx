@@ -1,4 +1,5 @@
 import type { FileProblem, GameGroup } from '../../data/loadRotations'
+import { pop } from '../../App.css'
 import { cx } from '../../styles/cx'
 import { FileError } from '../rotation/FileError'
 import * as styles from './Picker.css'
@@ -17,11 +18,36 @@ function Problems({ problems }: ProblemsProps) {
   )
 }
 
-type GameListProps = { games: GameGroup[]; other: FileProblem[]; onPick(game: string): void }
+type OpenFolderProps = { onOpen(): void }
 
-export function GameList({ games, other, onPick }: GameListProps) {
+function OpenFolder({ onOpen }: OpenFolderProps) {
+  return (
+    <button
+      type="button"
+      className={cx(pop, styles.folder)}
+      title="open the folder your own rotations live in"
+      onClick={onOpen}
+    >
+      📂 My rotations
+    </button>
+  )
+}
+
+type GameListProps = {
+  games: GameGroup[]
+  other: FileProblem[]
+  onPick(game: string): void
+  onOpenFolder?: () => void
+}
+
+export function GameList({ games, other, onPick, onOpenFolder }: GameListProps) {
   if (games.length === 0 && other.length === 0) {
-    return <p className={styles.empty}>No rotations found in rotations/</p>
+    return (
+      <>
+        <p className={styles.empty}>No rotations found in rotations/</p>
+        {onOpenFolder && <OpenFolder onOpen={onOpenFolder} />}
+      </>
+    )
   }
   return (
     <div className={styles.picker}>
@@ -42,6 +68,7 @@ export function GameList({ games, other, onPick }: GameListProps) {
           <Problems problems={other} />
         </>
       )}
+      {onOpenFolder && <OpenFolder onOpen={onOpenFolder} />}
     </div>
   )
 }
@@ -51,9 +78,10 @@ type TeamListProps = {
   activeTeamId?: string
   onPick(teamId: string): void
   onBack?: () => void
+  onOpenFolder?: () => void
 }
 
-export function TeamList({ group, activeTeamId, onPick, onBack }: TeamListProps) {
+export function TeamList({ group, activeTeamId, onPick, onBack, onOpenFolder }: TeamListProps) {
   return (
     <div className={styles.picker}>
       <div className={styles.head}>
@@ -73,6 +101,7 @@ export function TeamList({ group, activeTeamId, onPick, onBack }: TeamListProps)
         </button>
       ))}
       {group.errors.length > 0 && <Problems problems={group.errors} />}
+      {onOpenFolder && <OpenFolder onOpen={onOpenFolder} />}
     </div>
   )
 }
