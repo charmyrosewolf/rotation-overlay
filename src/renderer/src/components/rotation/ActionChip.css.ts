@@ -3,22 +3,34 @@ import { recipe } from '@vanilla-extract/recipes'
 import type { ChipType } from '../../data/games'
 import { vars } from '../../styles/theme.css'
 
+// chips whose label is dark ink; the rest take the light text colour, except the quiet swap
+export const inkChips: readonly ChipType[] = ['lib', 'burst', 'charged', 'heavy', 'io']
+
 // satisfies: a chip type added to a game fails typecheck here until it gets a colour.
-// lib and burst are the eye-catchers, so they take dark ink.
+const fill = (t: ChipType): StyleRule => ({
+  background: vars.chip[t],
+  ...(inkChips.includes(t) && { color: vars.chipInk })
+})
+
 const type = {
-  basic: { background: vars.chip.basic },
-  skill: { background: vars.chip.skill },
-  echo: { background: vars.chip.echo },
-  lib: { background: vars.chip.lib, color: vars.chipInk },
-  heavy: { background: vars.chip.heavy },
-  forte: { background: vars.chip.forte },
-  io: { background: vars.chip.io },
-  move: { background: vars.chip.move },
-  normal: { background: vars.chip.normal },
-  charged: { background: vars.chip.charged },
-  plunge: { background: vars.chip.plunge },
-  burst: { background: vars.chip.burst, color: vars.chipInk },
-  swap: { background: vars.chip.swap }
+  basic: fill('basic'),
+  skill: fill('skill'),
+  echo: fill('echo'),
+  lib: fill('lib'),
+  heavy: fill('heavy'),
+  forte: fill('forte'),
+  io: fill('io'),
+  move: fill('move'),
+  normal: fill('normal'),
+  charged: fill('charged'),
+  plunge: fill('plunge'),
+  burst: fill('burst'),
+  // quiet: an outline on the card, not a fill
+  swap: {
+    background: vars.card,
+    color: vars.chip.swap,
+    boxShadow: `inset 0 0 0 1px ${vars.chip.swap}`
+  }
 } satisfies Record<ChipType, StyleRule>
 
 export const chip = recipe({

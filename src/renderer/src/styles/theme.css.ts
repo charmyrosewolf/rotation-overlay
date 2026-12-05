@@ -46,28 +46,36 @@ export const vars = createGlobalThemeContract({
   appBgCollapsed: 'app-bg-collapsed'
 })
 
-createGlobalTheme(':root', vars, {
-  bg: '#101216',
+// raw colours, exported so the contrast test reads what the styles use
+export const raw = {
   card: '#1a1d23',
   text: '#e8e8ea',
-  dim: '#8a8f99',
-  line: '#2a2e36',
+  chipInk: '#111',
   chip: {
     basic: '#4a505c',
-    skill: '#2f6fd6',
-    echo: '#8a4fd6',
+    skill: '#2a62c2',
+    echo: '#8247d0',
     lib: '#c99a1e',
     heavy: '#d6662f',
-    forte: '#c2416b',
+    forte: '#b53861',
     io: '#2e9e6a',
-    move: '#3a7d8c',
+    move: '#346f7d',
     // Genshin chips; its skill and move reuse the two above
     normal: '#4a505c',
     charged: '#d6662f',
-    plunge: '#a0527a',
+    plunge: '#994d74',
     burst: '#c99a1e',
     swap: '#2e9e6a'
-  },
+  } satisfies Record<ChipType, string>
+}
+
+createGlobalTheme(':root', vars, {
+  bg: '#101216',
+  card: raw.card,
+  text: raw.text,
+  dim: '#8a8f99',
+  line: '#2a2e36',
+  chip: raw.chip,
   // Genshin elements, for the card tint
   element: {
     anemo: '#74c2a8',
