@@ -12,5 +12,6 @@ export type OverlayApi = {
     list(): Promise<RawFile[]>
     onChange(cb: (files: RawFile[]) => void): () => void
     openFolder(): void
+    edit(id: string): void
   }
 }

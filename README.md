@@ -40,7 +40,9 @@ creates on start with the same game folders. Put your own files there, laid out 
 file there for the same team as a starter one (same members, in any order) replaces the starter
 team, even if your file has an error. Two files for one team in the same folder are reported as
 an error, and only the first is used. In the app, the "📂 My rotations" button at the bottom of
-the picker opens your folder.
+the picker opens your folder. On a rotation, "✏️ Edit a copy" copies a starter team into your
+folder (never over a file already there) and shows it in Explorer; for your own teams the button
+reads "📄 Show file". Your teams are marked "yours" in the picker.
 
 ```json
 {

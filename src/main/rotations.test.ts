@@ -1,11 +1,11 @@
 // @vitest-environment node
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { FSWatcher } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RawFile } from '../preload/api'
-import { listRotations, listSources, watchRotations, watchSources } from './rotations'
+import { editTarget, listRotations, listSources, watchRotations, watchSources } from './rotations'
 
 type Listed = Awaited<ReturnType<typeof listRotations>>
 
@@ -301,4 +301,82 @@ describe('two folders', () => {
     await sleep(300)
     expect(calls).toEqual([])
   }, 10_000)
+})
+
+describe('editTarget', () => {
+  let user: string
+  let outer: string
+  const exists = (p: string) =>
+    stat(p).then(
+      () => true,
+      () => false
+    )
+  beforeEach(async () => {
+    outer = await mkdtemp(join(tmpdir(), 'rotations-edit-'))
+    dir = join(outer, 'starter')
+    user = join(outer, 'user')
+    await mkdir(dir)
+    await mkdir(user)
+  })
+  afterEach(async () => {
+    await rm(outer, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 })
+  })
+  const dirs = () => ({ starter: dir, user })
+  const putUser = async (rel: string, text: string) => {
+    await mkdir(dirname(join(user, rel)), { recursive: true })
+    await writeFile(join(user, rel), text)
+  }
+
+  it('copies a starter team into the user folder and returns the copy', async () => {
+    await put('genshin/a-b.json', 'start é')
+    const path = await editTarget(dirs(), 'genshin/a-b')
+    expect(path).toBe(join(user, 'genshin/a-b.json'))
+    expect(await readFile(path!, 'utf8')).toBe('start é')
+  })
+
+  it('returns the path of a user team and writes nothing', async () => {
+    await put('genshin/a-b.json', 'start')
+    await putUser('genshin/a-b.json', 'mine')
+    expect(await editTarget(dirs(), 'genshin/a-b')).toBe(join(user, 'genshin/a-b.json'))
+    expect(await readFile(join(user, 'genshin/a-b.json'), 'utf8')).toBe('mine')
+    await putUser('genshin/c-d.json', 'only mine')
+    expect(await editTarget(dirs(), 'genshin/c-d')).toBe(join(user, 'genshin/c-d.json'))
+  })
+
+  it('refuses an id that is in neither list and creates no file', async () => {
+    await put('genshin/a-b.json', 'start')
+    expect(await editTarget(dirs(), 'genshin/nope')).toBeUndefined()
+    expect(await exists(join(user, 'genshin'))).toBe(false)
+    expect(await exists(join(user, 'genshin/nope.json'))).toBe(false)
+  })
+
+  it('refuses a traversal id even when a file is really there', async () => {
+    await writeFile(join(outer, 'outside.json'), 'secret')
+    await put('genshin/a-b.json', 'start')
+    expect(await editTarget(dirs(), '../outside')).toBeUndefined()
+    expect(await editTarget(dirs(), join(outer, 'outside'))).toBeUndefined()
+    expect(await exists(join(user, '../outside.json'))).toBe(true) // the original, untouched
+    expect(await exists(join(user, 'outside.json'))).toBe(false)
+    expect(await readFile(join(outer, 'outside.json'), 'utf8')).toBe('secret')
+  })
+
+  it('does not overwrite a user file that appears before the copy', async () => {
+    await put('genshin/a-b.json', 'start')
+    // the user file lands after the starter file was listed, before the copy
+    hooks.afterRead = async () => {
+      hooks.afterRead = undefined
+      await putUser('genshin/a-b.json', 'mine')
+    }
+    const path = await editTarget(dirs(), 'genshin/a-b')
+    expect(path).toBe(join(user, 'genshin/a-b.json'))
+    expect(await readFile(path!, 'utf8')).toBe('mine')
+  })
+
+  it('refuses an id that is not a string', async () => {
+    await put('genshin/a-b.json', 'start')
+    expect(await editTarget(dirs(), undefined)).toBeUndefined()
+    expect(await editTarget(dirs(), 5)).toBeUndefined()
+    expect(await editTarget(dirs(), ['genshin/a-b'])).toBeUndefined()
+    expect(await exists(join(user, 'genshin'))).toBe(false)
+  })
 })

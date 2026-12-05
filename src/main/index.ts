@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { IPC } from '../shared/ipc'
 import { WINDOW_SIZE } from '../shared/window'
-import { listSources, watchSources } from './rotations'
+import { editTarget, listSources, watchSources } from './rotations'
 import { fitHeight, nextWidth } from './windowSize'
 
 let stopWatching: (() => void) | undefined
@@ -54,6 +54,14 @@ function createWindow(): void {
   ipcMain.handle(IPC.rotationsList, () => listSources(dirs))
   ipcMain.on(IPC.rotationsOpenFolder, () => {
     void shell.openPath(dirs.user)
+  })
+  ipcMain.on(IPC.rotationsEdit, (_e, id: unknown) => {
+    editTarget(dirs, id).then(
+      (path) => {
+        if (path) shell.showItemInFolder(path)
+      },
+      (e: unknown) => console.error('rotation edit failed:', e)
+    )
   })
   // make the dirs first: watching a missing one is a silent no-op, so a dir created later would
   // never be watched. A failure here leaves the list static.

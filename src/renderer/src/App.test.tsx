@@ -353,6 +353,24 @@ describe('App open folder', () => {
   })
 })
 
+describe('App edit button', () => {
+  const editButton = () => screen.queryByRole('button', { name: /Edit a copy|Show file/ })
+
+  it('in a browser: no button', async () => {
+    store('lastTeam', bundledTeam)
+    await mountApp()
+    expect(editButton()).not.toBeInTheDocument()
+  })
+
+  it('in the app: asks to edit the open team', async () => {
+    store('lastTeam', 'wuwa/alpha')
+    const { overlay } = stubOverlay([alpha])
+    await mountApp()
+    await userEvent.click(editButton()!)
+    expect(overlay.rotations.edit).toHaveBeenCalledExactlyOnceWith('wuwa/alpha')
+  })
+})
+
 describe('App collapse', () => {
   const bar = () => screen.getByTitle('expand').parentElement!
   const collapse = () => userEvent.click(screen.getByTitle('collapse to a bar'))

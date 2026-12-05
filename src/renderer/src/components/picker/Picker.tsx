@@ -98,6 +98,7 @@ export function TeamList({ group, activeTeamId, onPick, onBack, onOpenFolder }: 
           onClick={() => onPick(team.id)}
         >
           <span className={styles.name}>{team.label}</span>
+          {team.source === 'user' && <span className={styles.count}>yours</span>}
         </button>
       ))}
       {group.errors.length > 0 && <Problems problems={group.errors} />}

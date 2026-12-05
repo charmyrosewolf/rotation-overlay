@@ -193,6 +193,35 @@ describe('TeamView heading', () => {
   })
 })
 
+describe('TeamView edit button', () => {
+  const edit = () => screen.queryByRole('button', { name: /Edit a copy|Show file/ })
+
+  it('is absent without onEdit', () => {
+    render(<TeamView {...props()} />)
+    expect(edit()).not.toBeInTheDocument()
+  })
+
+  it('reads Edit a copy on a starter team and calls the handler once', async () => {
+    const onEdit = vi.fn()
+    render(<TeamView {...props({ onEdit })} />)
+    expect(edit()).toHaveTextContent('✏️ Edit a copy')
+    expect(edit()).toHaveAttribute('title', 'copy this rotation to your folder and show the file')
+    await userEvent.click(edit()!)
+    expect(onEdit).toHaveBeenCalledTimes(1)
+  })
+
+  it('reads Show file on a user team', () => {
+    render(<TeamView {...props({ onEdit: () => {}, team: { ...team, source: 'user' } })} />)
+    expect(edit()).toHaveTextContent('📄 Show file')
+    expect(edit()).toHaveAttribute('title', "show this rotation's file in your folder")
+  })
+
+  it('is absent in compact view', () => {
+    render(<TeamView {...props({ onEdit: () => {}, compact: true })} />)
+    expect(edit()).not.toBeInTheDocument()
+  })
+})
+
 describe('TeamView compact', () => {
   it('hides the tips, keeps the variant tabs and the cards', () => {
     const { container } = render(<TeamView {...props({ compact: true })} />)

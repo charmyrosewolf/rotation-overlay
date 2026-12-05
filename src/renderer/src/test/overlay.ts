@@ -27,7 +27,8 @@ export function installOverlay(list: OverlayApi['rotations']['list'] = async () 
         pushed = cb
         return off
       },
-      openFolder: vi.fn()
+      openFolder: vi.fn(),
+      edit: vi.fn()
     }
   } satisfies OverlayApi
   window.overlay = overlay

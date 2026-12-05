@@ -37,6 +37,7 @@ function PopOut() {
 
 // only the app can open a folder
 const openFolder = () => window.overlay?.rotations.openFolder()
+const editTeam = (id: string) => window.overlay?.rotations.edit(id)
 
 function barTitle(shown: Shown): ReactNode {
   switch (shown.screen) {
@@ -131,6 +132,7 @@ export function App() {
               variant={shown.variant}
               onSelectVariant={pickVariant}
               compact={compact}
+              onEdit={appMode ? () => editTeam(shown.team.id) : undefined}
             />
           </>
         )}

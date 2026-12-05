@@ -185,6 +185,17 @@ describe('TeamList', () => {
   })
 })
 
+describe('yours tag', () => {
+  it("marks a user team's row only", () => {
+    const mine = { ...team('wuwa', 'mine', 'Mine'), source: 'user' as const }
+    const g = group('wuwa', 'Wuthering Waves', [mine, team('wuwa', 'x', 'X')])
+    render(<TeamList group={g} onPick={noop} />)
+    expect(screen.getByRole('button', { name: /Mine/ })).toHaveTextContent('yours')
+    expect(screen.getByRole('button', { name: /^X$/ })).not.toHaveTextContent('yours')
+    expect(screen.getAllByText('yours')).toHaveLength(1)
+  })
+})
+
 describe('open folder button', () => {
   const button = () => screen.queryByRole('button', { name: '📂 My rotations' })
 

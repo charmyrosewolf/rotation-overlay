@@ -1,6 +1,6 @@
-import { watch, type FSWatcher } from 'node:fs'
-import { readdir, readFile } from 'node:fs/promises'
-import { join, sep } from 'node:path'
+import { constants, watch, type FSWatcher } from 'node:fs'
+import { copyFile, mkdir, readdir, readFile } from 'node:fs/promises'
+import { dirname, join, sep } from 'node:path'
 import type { RawFile, Source } from '../preload/api'
 
 type Listed = Omit<RawFile, 'source'>
@@ -108,4 +108,24 @@ export function watchSources(
     stopped = true
     for (const stop of stops) stop()
   }
+}
+
+// The user's file for a team id, for the app to reveal. A starter team is copied there first,
+// never over an existing file. Paths come from the listed entry, never from the id.
+export async function editTarget(dirs: Dirs, id: unknown): Promise<string | undefined> {
+  if (typeof id !== 'string') return undefined
+  const want = `${id}.json`
+  const files = await listSources(dirs)
+  const mine = files.find((f) => f.source === 'user' && f.file === want)
+  if (mine) return join(dirs.user, mine.file)
+  const starter = files.find((f) => f.source === 'starter' && f.file === want)
+  if (!starter) return undefined
+  const dest = join(dirs.user, starter.file)
+  await mkdir(dirname(dest), { recursive: true })
+  try {
+    await copyFile(join(dirs.starter, starter.file), dest, constants.COPYFILE_EXCL)
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e
+  }
+  return dest
 }
