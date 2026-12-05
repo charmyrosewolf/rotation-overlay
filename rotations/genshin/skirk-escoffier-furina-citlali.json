@@ -84,6 +84,69 @@
         "Furina Hydro + Cryo **Freezes** packs in place",
         "Escoffier Q heals Furina's drain and corrosion"
       ]
+    },
+    {
+      "id": "stygian",
+      "label": "Stygian 7.2",
+      "units": [
+        {
+          "icon": "💧",
+          "name": "Furina",
+          "element": "hydro",
+          "summary": "E, Q",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "burst", "label": "Burst" }
+            ]
+          ]
+        },
+        {
+          "icon": "🦅",
+          "name": "Citlali",
+          "element": "cryo",
+          "summary": "E",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" }
+            ]
+          ]
+        },
+        {
+          "icon": "🍳",
+          "name": "Escoffier",
+          "element": "cryo",
+          "summary": "E, Q",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "burst", "label": "Burst" }
+            ]
+          ]
+        },
+        {
+          "icon": "🗡️",
+          "name": "Skirk",
+          "element": "cryo",
+          "summary": "tap E, Q, then NAs",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "tap Skill" },
+              { "type": "burst", "label": "Burst" }
+            ],
+            [
+              { "type": "normal", "label": "spam Normal" }
+            ]
+          ]
+        }
+      ],
+      "tips": [
+        "Break **both Pyro horns**: Furina's Hydro + Escoffier's shred spend their Pyro → a big hit, and the horns stay down a while"
+      ]
     }
   ]
 }

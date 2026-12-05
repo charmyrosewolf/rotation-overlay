@@ -1,0 +1,80 @@
+{
+  "label": "⚡ Flins · Lunar (Sucrose)",
+  "order": 14,
+  "variants": [
+    {
+      "id": "standard",
+      "label": "Wavebinder 7.2",
+      "units": [
+        {
+          "icon": "🤖",
+          "name": "Ineffa",
+          "element": "electro",
+          "summary": "E, Q",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "burst", "label": "Burst" },
+              { "note": "off-field Electro fills the gaps" }
+            ]
+          ]
+        },
+        {
+          "icon": "🌊",
+          "name": "Columbina",
+          "element": "hydro",
+          "summary": "Q, E",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "burst", "label": "Burst" },
+              { "note": "Lunar Domain first" }
+            ],
+            [
+              { "type": "skill", "label": "Skill" }
+            ]
+          ]
+        },
+        {
+          "icon": "🌪️",
+          "name": "Sucrose",
+          "element": "anemo",
+          "summary": "E, N2 · N2C to finish",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "normal", "label": "Normal ×2" },
+              { "note": "Q when ready" }
+            ]
+          ]
+        },
+        {
+          "icon": "🏮",
+          "name": "Flins",
+          "element": "electro",
+          "summary": "2E, string, stay on field",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill ×2" },
+              { "note": "Manifest Flame" }
+            ],
+            [
+              { "type": "normal", "label": "Normal string" },
+              { "type": "burst", "label": "Burst" },
+              { "note": "N4D N3 sQ N4 E sQ 2(N4D)" }
+            ]
+          ]
+        }
+      ],
+      "tips": [
+        "Burst **Columbina first**: her domain is the Lunar bonus",
+        "Keep **Electro** landing to drain the boss's Courage bar — Ineffa covers the gaps between Flins' strings",
+        "Sucrose Q when ready; Ineffa & Columbina **alternate Qs**",
+        "Rotation from the KQM sim DB (~19s)"
+      ]
+    }
+  ]
+}
