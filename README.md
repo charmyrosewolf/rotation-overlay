@@ -94,7 +94,8 @@ reads "📄 Show file". Your teams are marked "yours" in the picker.
   | `genshin` | `swap` | Swap | none |
   | `genshin` | `move` | Move | none |
 
-- The legend shows each type's default key beside its label. A step chip shows a `key` only when
+- The legend shows each type's default key beside its label; its "Keys" button folds it away and
+  the choice is remembered. A step chip shows a `key` only when
   it differs from that default and adds something the label and colour don't already say
   (`"hold E"`); writing the default is allowed and shows nothing. Genshin `swap` and `move` have
   no default: the rotation's order already says who is next.

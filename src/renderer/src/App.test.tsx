@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RawFile } from '../../preload/api'
@@ -580,6 +580,51 @@ describe('App compact mode', () => {
     expect(toggle()).not.toBeInTheDocument()
     await pick(/Wuthering Waves/)
     expect(toggle()).not.toBeInTheDocument()
+  })
+
+  describe('legend toggle', () => {
+    const legendToggle = () => screen.queryByTitle(/^(hide|show) the key legend$/)
+
+    it('starts open, and a click hides the chips and stores the choice', async () => {
+      await open()
+      expect(legendToggle()).toHaveAttribute('aria-expanded', 'true')
+      // the legend's Burst chip and R2's own
+      expect(screen.getAllByText('Burst')).toHaveLength(2)
+      await userEvent.click(legendToggle()!)
+      expect(legendToggle()).toHaveAttribute('aria-expanded', 'false')
+      expect(screen.getAllByText('Burst')).toHaveLength(1)
+      expect(localStorage.getItem('legend')).toBe('false')
+    })
+
+    it('reads the stored choice at launch and survives a remount', async () => {
+      store('legend', false)
+      await open()
+      expect(legendToggle()).toHaveAttribute('aria-expanded', 'false')
+      expect(screen.getAllByText('Burst')).toHaveLength(1)
+      await userEvent.click(legendToggle()!)
+      expect(localStorage.getItem('legend')).toBe('true')
+      cleanup()
+      await open()
+      expect(legendToggle()).toHaveAttribute('aria-expanded', 'true')
+    })
+
+    it('compact hides the toggle too and leaves the stored choice alone', async () => {
+      store('legend', false)
+      store('compact', true)
+      await open()
+      expect(legendToggle()).not.toBeInTheDocument()
+      expect(localStorage.getItem('legend')).toBe('false')
+      await userEvent.click(toggle()!)
+      expect(legendToggle()).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    it('works in a browser too', async () => {
+      store('lastTeam', bundledTeam)
+      await mountApp()
+      expect(appBar()).not.toBeInTheDocument()
+      await userEvent.click(legendToggle()!)
+      expect(localStorage.getItem('legend')).toBe('false')
+    })
   })
 
   it('puts the toggle in the top row in a browser', async () => {

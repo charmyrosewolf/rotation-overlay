@@ -63,6 +63,7 @@ export function App() {
   const toggle = useCallback(() => setCollapsed((c) => !c), [])
   useFitWindow()
   const [compact, setCompact] = useStoredState('compact', false, isBoolean)
+  const [legendOpen, setLegendOpen] = useStoredState('legend', true, isBoolean)
 
   // the app bar holds it in the app; a browser has no bar, so it heads the top row
   const onTeam = shown.screen === 'rotation' || shown.screen === 'broken'
@@ -133,7 +134,15 @@ export function App() {
         )}
         {shown.screen === 'rotation' && (
           <>
-            {teamTop(compact ? undefined : <Legend game={shown.team.game} />)}
+            {teamTop(
+              compact ? undefined : (
+                <Legend
+                  game={shown.team.game}
+                  open={legendOpen}
+                  onToggle={() => setLegendOpen(!legendOpen)}
+                />
+              )
+            )}
             <TeamView
               team={shown.team}
               variant={shown.variant}
