@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import type { RawFile } from '../../../preload/api'
+import type { RawFile, Source } from '../../../preload/api'
 import { GAMES } from './games'
-import { groupByGame, loadRotations, type Loaded } from './loadRotations'
+import { groupByGame, loadRotations, teamKey, type Loaded } from './loadRotations'
 import { rotationSchemaFor } from './schema'
 
 const chip = (type: string, label: string, key?: string) =>
@@ -27,7 +27,11 @@ const rotation = (over: object = {}) => ({ label: 'Left', variants: [variant()],
 const withUnit = (over: object) => rotation({ variants: [variant('std', { units: [unit(over)] })] })
 const withSteps = (steps: unknown[]) => withUnit({ steps })
 const FIRST_ITEM = 'variants.0.units.0.steps.0.0'
-const raw = (file: string, body: unknown): RawFile => ({ file, text: JSON.stringify(body) })
+const raw = (file: string, body: unknown, source: Source = 'starter'): RawFile => ({
+  file,
+  text: JSON.stringify(body),
+  source
+})
 const ids = (r: Loaded) => r.ok.map((t) => t.id)
 
 // Genshin has its own chip set, so its fixtures carry their own chips.
@@ -53,6 +57,7 @@ describe('loadRotations', () => {
     expect(r.ok[0]).toEqual({
       id: 'wuwa/a-team',
       game: 'wuwa',
+      source: 'starter',
       label: 'A',
       order: 1,
       variants: [variant()]
@@ -199,7 +204,7 @@ describe('loadRotations', () => {
     ['empty', ''],
     ['truncated', '{"label": "Left", "vari']
   ])('reports %s text as a JSON error for that file only', (_name, text) => {
-    const r = loadRotations([{ file: 'wuwa/saving.json', text }, raw('wuwa/good.json', rotation())])
+    const r = loadRotations([{ file: 'wuwa/saving.json', text, source: 'starter' }, raw('wuwa/good.json', rotation())])
     expect(r.errors).toHaveLength(1)
     expect(r.errors[0]!.file).toBe('wuwa/saving.json')
     expect(r.errors[0]!.message).toMatch(/^JSON: .+/)
@@ -274,6 +279,74 @@ describe('loadRotations', () => {
     expect(r.errors[0]!.message.startsWith(prefix)).toBe(true)
     expect(r.errors[0]!.message).toContain('colour')
     expect(ids(r)).toEqual(['wuwa/good'])
+  })
+})
+
+describe('teamKey', () => {
+  it('ignores the order and case of the members', () => {
+    expect(teamKey('genshin/flins-sucrose-aino.json')).toBe('genshin/aino+flins+sucrose')
+    expect(teamKey('genshin/Flins-Aino-Sucrose.json')).toBe('genshin/aino+flins+sucrose')
+  })
+
+  it('gives one key to a two-word name in any position', () => {
+    expect(teamKey('genshin/hu-tao-xingqiu.json')).toBe(teamKey('genshin/xingqiu-hu-tao.json'))
+  })
+
+  it('differs between games', () => {
+    expect(teamKey('genshin/a-b.json')).not.toBe(teamKey('wuwa/a-b.json'))
+  })
+
+  it('has none for a file with no game folder', () => {
+    expect(teamKey('loose.json')).toBeUndefined()
+  })
+})
+
+describe('sources', () => {
+  const starterTeam = raw('genshin/flins-sucrose-aino.json', gRotation({ label: 'Starter' }))
+  const userTeam = (file: string, over: object = {}) =>
+    raw(file, gRotation({ label: 'Mine', ...over }), 'user')
+
+  it('a user file replaces a starter team whose members are in another order', () => {
+    const r = loadRotations([starterTeam, userTeam('genshin/Aino-Flins-Sucrose.json')])
+    expect(r.errors).toEqual([])
+    expect(r.ok).toHaveLength(1)
+    expect(r.ok[0]).toMatchObject({ id: 'genshin/Aino-Flins-Sucrose', label: 'Mine', source: 'user' })
+  })
+
+  it('a broken user file still hides the starter team, with its own problem only', () => {
+    const broken: RawFile = { file: 'genshin/sucrose-aino-flins.json', text: '{', source: 'user' }
+    const r = loadRotations([starterTeam, broken])
+    expect(r.ok).toEqual([])
+    expect(r.errors).toHaveLength(1)
+    expect(r.errors[0]!.file).toBe('genshin/sucrose-aino-flins.json')
+    expect(r.errors[0]!.message).toMatch(/^JSON: /)
+  })
+
+  it('two files for one team in a source give one team and a problem', () => {
+    const r = loadRotations([
+      raw('genshin/b-a.json', gRotation()),
+      raw('genshin/a-b.json', gRotation())
+    ])
+    expect(ids(r)).toEqual(['genshin/a-b'])
+    expect(r.errors).toEqual([{ file: 'genshin/b-a.json', message: 'same team as genshin/a-b.json' }])
+  })
+
+  it('reports the later same-team file even when it does not parse', () => {
+    const r = loadRotations([
+      raw('genshin/a-b.json', gRotation(), 'user'),
+      { file: 'genshin/b-a.json', text: '{', source: 'user' }
+    ])
+    expect(ids(r)).toEqual(['genshin/a-b'])
+    expect(r.errors.map((e) => e.message)).toEqual(['same team as genshin/a-b.json'])
+  })
+
+  it('leaves an unrelated starter team alone', () => {
+    const r = loadRotations([starterTeam, userTeam('genshin/x-y-z.json')])
+    expect(r.errors).toEqual([])
+    expect(r.ok.map((t) => [t.id, t.source]).sort()).toEqual([
+      ['genshin/flins-sucrose-aino', 'starter'],
+      ['genshin/x-y-z', 'user']
+    ])
   })
 })
 

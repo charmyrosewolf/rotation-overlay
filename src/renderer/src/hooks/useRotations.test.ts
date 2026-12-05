@@ -7,7 +7,8 @@ import { useRotations } from './useRotations'
 
 const team = (name: string): RawFile => ({
   file: `wuwa/${name}.json`,
-  text: JSON.stringify({ label: name, variants: [{ id: 'standard', label: 'Standard', units: [] }] })
+  text: JSON.stringify({ label: name, variants: [{ id: 'standard', label: 'Standard', units: [] }] }),
+  source: 'starter'
 })
 
 // list() settles when the test says so, and every call is kept (StrictMode makes two, the

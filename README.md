@@ -34,6 +34,13 @@ One team per file: `rotations/<game>/<members-in-field-order>.json`, kebab-case,
 1-2-3 (e.g. `rotations/wuwa/chisa-rebecca-cantarella.json`). The folder is the game, the
 filename is the members; neither is repeated inside the file.
 
+Rotations are read from two places: the starter pack in `rotations/`, and your own folder under
+the app's user-data folder (`%APPDATA%\rotation-overlay\rotations` on Windows), which the app
+creates on start with the same game folders. Put your own files there, laid out the same way. A
+file there for the same team as a starter one (same members, in any order) replaces the starter
+team, even if your file has an error. Two files for one team in the same folder are reported as
+an error, and only the first is used.
+
 ```json
 {
   "label": "🌀 Left · Cantarella",

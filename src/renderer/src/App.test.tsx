@@ -21,9 +21,10 @@ const variant = (id: string, label: string, unitName: string) => ({
 })
 const rotation = (game: string, name: string, body: object): RawFile => ({
   file: `${game}/${name}.json`,
-  text: JSON.stringify(body)
+  text: JSON.stringify(body),
+  source: 'starter'
 })
-const broken = (file: string): RawFile => ({ file, text: '{' })
+const broken = (file: string): RawFile => ({ file, text: '{', source: 'starter' })
 
 const standard = (u: string) => variant('standard', 'Standard', u)
 const practice = variant('practice', 'Practice', 'B2')

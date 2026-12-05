@@ -12,10 +12,11 @@ const variant = (id: string) => ({
 })
 const file = (id: string, order: number, variantIds: string[] = ['std']): RawFile => ({
   file: `${id}.json`,
-  text: JSON.stringify({ label: id, order, variants: variantIds.map(variant) })
+  text: JSON.stringify({ label: id, order, variants: variantIds.map(variant) }),
+  source: 'starter'
 })
-const broken = (id: string): RawFile => ({ file: `${id}.json`, text: '{' })
-const unknownFolder: RawFile = { file: 'hsr/x.json', text: '{}' }
+const broken = (id: string): RawFile => ({ file: `${id}.json`, text: '{', source: 'starter' })
+const unknownFolder: RawFile = { file: 'hsr/x.json', text: '{}', source: 'starter' }
 
 // tests remember each game's second team, so a fall back to the first team shows up
 const skirk = file('genshin/skirk', 1)

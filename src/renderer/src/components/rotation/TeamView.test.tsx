@@ -30,11 +30,18 @@ const soloStandard: Variant = { id: 'standard', label: 'Standard', units: [unit(
 const team: Team = {
   id: 'wuwa/mornye',
   game: 'wuwa',
+  source: 'starter',
   label: 'Mornye',
   variants: [standard, practice]
 }
 
-const solo: Team = { id: 'wuwa/solo', game: 'wuwa', label: 'Solo', variants: [soloStandard] }
+const solo: Team = {
+  id: 'wuwa/solo',
+  game: 'wuwa',
+  source: 'starter',
+  label: 'Solo',
+  variants: [soloStandard]
+}
 const onSolo = { team: solo, variant: soloStandard }
 
 type Props = Parameters<typeof TeamView>[0]

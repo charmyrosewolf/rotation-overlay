@@ -10,7 +10,8 @@ import type { Chip } from './schema'
 // Those files are edited live, so content is not pinned beyond validity, the game folders
 // and Genshin's elements.
 const dir = resolve(import.meta.dirname, '../../../../rotations')
-const loaded = loadRotations(await listRotations(dir))
+const starter = (await listRotations(dir)).map((f) => ({ ...f, source: 'starter' as const }))
+const loaded = loadRotations(starter)
 
 describe('shipped rotations', () => {
   it('every file passes the schema', () => {

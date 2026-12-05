@@ -1,12 +1,29 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { IPC } from '../shared/ipc'
 import { WINDOW_SIZE } from '../shared/window'
-import { listRotations, watchRotations } from './rotations'
+import { listSources, watchSources } from './rotations'
 import { fitHeight, nextWidth } from './windowSize'
 
 let stopWatching: (() => void) | undefined
+
+// the app's own rotations; packaging changes this one line
+const starterDir = (): string => join(app.getAppPath(), 'rotations')
+// the user's rotations; an app update leaves this folder alone
+const userDir = (): string => join(app.getPath('userData'), 'rotations')
+
+// the user folder, with an empty subfolder per game folder the starter has
+function makeUserDir(starter: string, user: string): void {
+  try {
+    mkdirSync(user, { recursive: true })
+    for (const e of readdirSync(starter, { withFileTypes: true })) {
+      if (e.isDirectory()) mkdirSync(join(user, e.name), { recursive: true })
+    }
+  } catch (e) {
+    console.error(`could not set up ${user}:`, e)
+  }
+}
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -33,15 +50,16 @@ function createWindow(): void {
     win.setSize(width, height)
   })
 
-  const dir = join(app.getAppPath(), 'rotations')
-  ipcMain.handle(IPC.rotationsList, () => listRotations(dir))
-  // make the dir first: watching a missing one is a silent no-op, so a dir created later would
+  const dirs = { starter: starterDir(), user: userDir() }
+  ipcMain.handle(IPC.rotationsList, () => listSources(dirs))
+  // make the dirs first: watching a missing one is a silent no-op, so a dir created later would
   // never be watched. A failure here leaves the list static.
+  makeUserDir(dirs.starter, dirs.user)
   try {
-    mkdirSync(dir, { recursive: true })
-    stopWatching = watchRotations(dir, (files) => win.webContents.send(IPC.rotationsChanged, files))
+    mkdirSync(dirs.starter, { recursive: true })
+    stopWatching = watchSources(dirs, (files) => win.webContents.send(IPC.rotationsChanged, files))
   } catch (e) {
-    console.error(`rotation watch off for ${dir}:`, e)
+    console.error('rotation watch off:', e)
   }
 
   // electron-vite sets this under `dev` only; a build loads its own html

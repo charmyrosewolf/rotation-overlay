@@ -5,7 +5,9 @@ import { dirname, join } from 'node:path'
 import type { FSWatcher } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RawFile } from '../preload/api'
-import { listRotations, watchRotations } from './rotations'
+import { listRotations, listSources, watchRotations, watchSources } from './rotations'
+
+type Listed = Awaited<ReturnType<typeof listRotations>>
 
 // passthrough wrappers: a test can fail watch() outright, reach the watcher it made,
 // or stall a list after its read (to resolve it out of order)
@@ -46,7 +48,7 @@ async function put(rel: string, text: string): Promise<void> {
 
 // real fs.watch + real timers; every watcher is closed in afterEach so rm can't hit EBUSY
 function watch(debounceMs: number) {
-  const calls: RawFile[][] = []
+  const calls: Listed[] = []
   const waiting: Array<{ n: number; resolve: () => void }> = []
   const stop = watchRotations(
     dir,
@@ -209,5 +211,64 @@ describe('watchRotations', () => {
     w.stop()
     await sleep(450)
     expect(w.calls).toEqual([])
+  }, 10_000)
+})
+
+describe('two folders', () => {
+  let user: string
+  beforeEach(async () => {
+    user = await mkdtemp(join(tmpdir(), 'rotations-user-'))
+  })
+  afterEach(async () => {
+    await rm(user, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 })
+  })
+  const putUser = async (rel: string, text: string) => {
+    await mkdir(dirname(join(user, rel)), { recursive: true })
+    await writeFile(join(user, rel), text)
+  }
+
+  it('tags each file with the source of its folder', async () => {
+    await put('wuwa/a.json', 'a')
+    await putUser('wuwa/b.json', 'b')
+    expect(await listSources({ starter: dir, user })).toEqual([
+      { file: 'wuwa/a.json', text: 'a', source: 'starter' },
+      { file: 'wuwa/b.json', text: 'b', source: 'user' }
+    ])
+  })
+
+  it('lists the starter files alone when the user folder is missing', async () => {
+    await put('wuwa/a.json', 'a')
+    expect(await listSources({ starter: dir, user: join(user, 'nope') })).toEqual([
+      { file: 'wuwa/a.json', text: 'a', source: 'starter' }
+    ])
+  })
+
+  it('a change in one folder pushes the files of both', async () => {
+    await put('wuwa/a.json', 'a')
+    await putUser('wuwa/b.json', 'b1')
+    const calls: RawFile[][] = []
+    stops.push(watchSources({ starter: dir, user }, (files) => calls.push(files), 60))
+    await putUser('wuwa/b.json', 'b2')
+    await vi.waitFor(() => expect(calls.length).toBeGreaterThan(0), 3000)
+    expect(calls.at(-1)).toEqual([
+      { file: 'wuwa/a.json', text: 'a', source: 'starter' },
+      { file: 'wuwa/b.json', text: 'b2', source: 'user' }
+    ])
+    await put('wuwa/a.json', 'a2')
+    await vi.waitFor(
+      () => expect(calls.at(-1)?.find((f) => f.source === 'starter')?.text).toBe('a2'),
+      3000
+    )
+    expect(calls.at(-1)?.find((f) => f.source === 'user')?.text).toBe('b2')
+  }, 10_000)
+
+  it('fires nothing for a write after stop()', async () => {
+    const calls: RawFile[][] = []
+    const stop = watchSources({ starter: dir, user }, (files) => calls.push(files), 40)
+    stop()
+    await put('wuwa/a.json', 'after')
+    await putUser('wuwa/b.json', 'after')
+    await sleep(300)
+    expect(calls).toEqual([])
   }, 10_000)
 })

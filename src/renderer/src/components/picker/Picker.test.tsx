@@ -7,6 +7,7 @@ import { BackButton, GameList, TeamList } from './Picker'
 const team = (game: string, slug: string, label: string): Team => ({
   id: `${game}/${slug}`,
   game,
+  source: 'starter',
   label,
   variants: [{ id: 'standard', label: 'Standard', units: [] }]
 })

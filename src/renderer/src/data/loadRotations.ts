@@ -1,8 +1,8 @@
-import type { RawFile } from '../../../preload/api'
+import type { RawFile, Source } from '../../../preload/api'
 import { GAMES } from './games'
 import { rotationSchemaFor, type RotationFile } from './schema'
 
-export type Team = RotationFile & { id: string; game: string }
+export type Team = RotationFile & { id: string; game: string; source: Source }
 export type FileProblem = { file: string; message: string }
 export type Loaded = { ok: Team[]; errors: FileProblem[] }
 export type GameGroup = { id: string; name: string; teams: Team[]; errors: FileProblem[] }
@@ -46,7 +46,7 @@ function parseOne(raw: RawFile): Team | FileProblem {
     const [issue = { path: [], message: 'invalid' }] = parsed.error.issues
     return toProblem(raw.file, issue)
   }
-  return { id: idOf(raw.file), game: folder, ...parsed.data }
+  return { id: idOf(raw.file), game: folder, source: raw.source, ...parsed.data }
 }
 
 type Entry = { file: string; team: Team }
@@ -59,10 +59,50 @@ const byGameOrderFile = (a: Entry, b: Entry): number =>
   cmp(a.team.order ?? Infinity, b.team.order ?? Infinity) ||
   cmp(a.file, b.file)
 
+// Same members in any order give the same key: game + the filename's words, lower-cased, sorted.
+// A file with no game folder has none.
+export function teamKey(file: string): string | undefined {
+  const folder = folderOf(file)
+  if (folder === undefined) return undefined
+  const words = idOf(file.slice(folder.length + 1)).toLowerCase().split('-')
+  return `${folder}/${words.sort().join('+')}`
+}
+
+// Decides which files take part, before any parsing: a later file for a team that a
+// source already has is a problem, and a starter file a user file covers is dropped.
+function dedupe(files: RawFile[]): { keep: RawFile[]; dups: Map<RawFile, FileProblem> } {
+  const dups = new Map<RawFile, FileProblem>()
+  const kept = new Map<string, RawFile>() // source + key, first by file path
+  const byPath = [...files].sort((a, b) => cmp(a.file, b.file))
+  for (const f of byPath) {
+    const key = teamKey(f.file)
+    if (key === undefined) continue
+    const first = kept.get(`${f.source}|${key}`)
+    if (first) dups.set(f, { file: f.file, message: `same team as ${first.file}` })
+    else kept.set(`${f.source}|${key}`, f)
+  }
+  const userKeys = new Set<string>()
+  for (const f of files) {
+    const key = teamKey(f.file)
+    if (f.source === 'user' && key !== undefined && !dups.has(f)) userKeys.add(key)
+  }
+  const keep = files.filter((f) => {
+    const key = teamKey(f.file)
+    return !(f.source === 'starter' && key !== undefined && userKeys.has(key))
+  })
+  return { keep, dups }
+}
+
 export function loadRotations(files: RawFile[]): Loaded {
   const entries: Entry[] = []
   const errors: FileProblem[] = []
-  for (const raw of files) {
+  const { keep, dups } = dedupe(files)
+  for (const raw of keep) {
+    const dup = dups.get(raw)
+    if (dup) {
+      errors.push(dup)
+      continue
+    }
     const result = parseOne(raw)
     if ('variants' in result) entries.push({ file: raw.file, team: result })
     else errors.push(result)

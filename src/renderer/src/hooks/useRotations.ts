@@ -19,7 +19,8 @@ const loadBundle = (): Loaded =>
   (fromBundle ??= loadRotations(
     Object.entries(bundled).map(([path, text]) => ({
       file: path.replace(/^(\.\.\/)*rotations\//, ''),
-      text
+      text,
+      source: 'starter'
     }))
   ))
 

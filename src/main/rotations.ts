@@ -1,9 +1,13 @@
 import { watch, type FSWatcher } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, sep } from 'node:path'
-import type { RawFile } from '../preload/api'
+import type { RawFile, Source } from '../preload/api'
 
-export async function listRotations(dir: string): Promise<RawFile[]> {
+type Listed = Omit<RawFile, 'source'>
+export type Dirs = Record<Source, string>
+const SOURCES: Source[] = ['starter', 'user']
+
+export async function listRotations(dir: string): Promise<Listed[]> {
   let entries: string[]
   try {
     entries = await readdir(dir, { recursive: true })
@@ -23,7 +27,7 @@ export async function listRotations(dir: string): Promise<RawFile[]> {
 
 export function watchRotations(
   dir: string,
-  onChange: (files: RawFile[]) => void,
+  onChange: (files: Listed[]) => void,
   debounceMs = 150
 ): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -59,5 +63,47 @@ export function watchRotations(
     stopped = true
     clearTimeout(timer)
     watcher.close()
+  }
+}
+
+const tag = (files: Listed[], source: Source): RawFile[] => files.map((f) => ({ ...f, source }))
+
+export async function listSources(dirs: Dirs): Promise<RawFile[]> {
+  const [starter, user] = await Promise.all(SOURCES.map((s) => listRotations(dirs[s])))
+  return [...tag(starter!, 'starter'), ...tag(user!, 'user')]
+}
+
+// Watches both folders; a change in one pushes both lists together.
+export function watchSources(
+  dirs: Dirs,
+  onChange: (files: RawFile[]) => void,
+  debounceMs = 150
+): () => void {
+  const latest: Partial<Record<Source, Listed[]>> = {}
+  let stopped = false
+  let pushes = 0 // an older push that resolves late must not overwrite a newer one
+  const stops = SOURCES.map((source) => {
+    const other = source === 'starter' ? 'user' : 'starter'
+    return watchRotations(
+      dirs[source],
+      async (files) => {
+        latest[source] = files
+        const mine = ++pushes
+        try {
+          // the other folder may not have changed yet, so list it once
+          latest[other] ??= await listRotations(dirs[other])
+        } catch (e) {
+          if (!stopped) console.error(`rotation list failed for ${dirs[other]}:`, e)
+          return
+        }
+        if (stopped || mine !== pushes) return
+        onChange([...tag(latest.starter!, 'starter'), ...tag(latest.user!, 'user')])
+      },
+      debounceMs
+    )
+  })
+  return () => {
+    stopped = true
+    for (const stop of stops) stop()
   }
 }
