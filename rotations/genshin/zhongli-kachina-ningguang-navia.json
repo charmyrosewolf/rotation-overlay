@@ -1,5 +1,5 @@
 {
-  "label": "🪨 Navia · Mono Geo",
+  "label": "🔶 Navia · Mono Geo",
   "order": 9,
   "variants": [
     {
@@ -7,7 +7,7 @@
       "label": "Standard",
       "units": [
         {
-          "icon": "🪨",
+          "icon": "🔶",
           "name": "Zhongli",
           "element": "geo",
           "summary": "hold E shield",
@@ -28,7 +28,7 @@
           ]
         },
         {
-          "icon": "🛞",
+          "icon": "⛏️",
           "name": "Kachina",
           "element": "geo",
           "summary": "E, Q",

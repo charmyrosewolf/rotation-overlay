@@ -1,5 +1,5 @@
 {
-  "label": "🪨 Navia · Electro/Geo",
+  "label": "🔶 Navia · Electro/Geo",
   "order": 3,
   "variants": [
     {
@@ -28,7 +28,7 @@
           ]
         },
         {
-          "icon": "🪨",
+          "icon": "🔶",
           "name": "Zhongli",
           "element": "geo",
           "summary": "hold E shield",
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "icon": "🛞",
+          "icon": "⛏️",
           "name": "Kachina",
           "element": "geo",
           "summary": "E, Q",

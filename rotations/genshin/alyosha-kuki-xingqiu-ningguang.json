@@ -1,5 +1,5 @@
 {
-  "label": "🪨 Ningguang · Hydro/Electro",
+  "label": "🔶 Ningguang · Hydro/Electro",
   "order": 6,
   "variants": [
     {
@@ -37,7 +37,7 @@
           ]
         },
         {
-          "icon": "🥷",
+          "icon": "🎭",
           "name": "Kuki Shinobu",
           "element": "electro",
           "summary": "E, Q",

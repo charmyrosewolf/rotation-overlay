@@ -1,5 +1,5 @@
 {
-  "label": "🪨 Zibai · Lunar-Crystallize (Kokomi)",
+  "label": "🔶 Zibai · Lunar-Crystallize (Kokomi)",
   "order": 15,
   "variants": [
     {
@@ -7,7 +7,7 @@
       "label": "Radiant Moongecko 7.2",
       "units": [
         {
-          "icon": "🪼",
+          "icon": "🐚",
           "name": "Kokomi",
           "element": "hydro",
           "summary": "E, Q when ready",

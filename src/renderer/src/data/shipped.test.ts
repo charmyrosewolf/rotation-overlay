@@ -20,6 +20,18 @@ describe('shipped rotations', () => {
   it('at least one team loads, so the check above is not vacuous', () => {
     expect(loaded.ok.length).toBeGreaterThan(0)
   })
+
+  // the emoji Windows 10 draws as empty boxes (added from Emoji 13 on)
+  const MISSING =
+    /[\u{1F6D6}-\u{1F6DF}\u{1F6FB}-\u{1F6FF}\u{1F7EC}-\u{1F7FF}\u{1F90C}\u{1F972}\u{1F977}-\u{1F979}\u{1F9A3}\u{1F9A4}\u{1F9AB}-\u{1F9AD}\u{1F9CB}\u{1F9CC}\u{1FA74}-\u{1FA77}\u{1FA7B}-\u{1FA7F}\u{1FA83}-\u{1FA8F}\u{1FA96}-\u{1FAFF}]/u
+  it('no team label or unit icon uses an emoji Windows 10 cannot draw', () => {
+    const texts = loaded.ok.flatMap((t) => [
+      t.label,
+      ...t.variants.flatMap((v) => v.units.map((u) => u.icon))
+    ])
+    expect(texts.filter((s) => MISSING.test(s))).toEqual([])
+    expect(texts.length).toBeGreaterThan(0)
+  })
 })
 
 describe('shipped rotations by game', () => {
