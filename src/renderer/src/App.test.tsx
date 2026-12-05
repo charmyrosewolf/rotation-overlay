@@ -108,7 +108,8 @@ describe('App launch', () => {
     store('lastTeam', 'wuwa/beta')
     stubOverlay([alpha, broken('wuwa/beta.json')])
     await mountApp()
-    expect(screen.getByText('wuwa/beta.json')).toBeInTheDocument()
+    // once in the bar's title, once on the error
+    expect(screen.getAllByText('wuwa/beta.json')).toHaveLength(2)
     expect(back()).toBeInTheDocument()
     expect(screen.queryByTitle('Basic Attack')).not.toBeInTheDocument()
   })

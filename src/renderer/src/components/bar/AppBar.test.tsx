@@ -21,12 +21,17 @@ afterEach(() => {
 })
 
 describe('AppBar expanded', () => {
-  it('shows the drag handle and both sliders, and no title', () => {
+  it('shows the drag handle, both sliders and the title', () => {
     mount()
-    expect(screen.getByText('⠿ drag')).toBeVisible()
+    expect(screen.getByTitle('drag to move')).toHaveTextContent(/^⠿$/)
     expect(bgSlider()).toBeVisible()
     expect(cardSlider()).toBeVisible()
-    expect(screen.queryByText('Cartethyia')).not.toBeInTheDocument()
+    expect(screen.getByText('Cartethyia')).toBeVisible()
+  })
+
+  it('has no text saying "drag"', () => {
+    mount()
+    expect(screen.queryByText(/drag/i)).not.toBeInTheDocument()
   })
 
   it('offers – titled "collapse to a bar"', () => {
@@ -83,7 +88,7 @@ describe('AppBar leading slot', () => {
   it('renders before the drag handle when expanded', () => {
     mount({ leading: back })
     const lead = screen.getByRole('button', { name: 'Back' })
-    expect(lead.compareDocumentPosition(screen.getByText('⠿ drag'))).toBe(
+    expect(lead.compareDocumentPosition(screen.getByTitle('drag to move'))).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING
     )
   })

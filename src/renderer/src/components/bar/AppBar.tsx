@@ -3,7 +3,7 @@ import { cx } from '../../styles/cx'
 import * as styles from './AppBar.css'
 import { OpacitySlider } from './OpacitySlider'
 
-// title is a node so the collapsed label can be a <CollapsedBar>; a plain string works too.
+// title is a node so the label can be a <CollapsedBar>; a plain string works too.
 // leading goes before the drag handle, and only while expanded.
 type Props = { title: ReactNode; collapsed: boolean; onToggle(): void; leading?: ReactNode }
 
@@ -11,7 +11,7 @@ export function AppBar({ title, collapsed, onToggle, leading }: Props) {
   return (
     <div className={cx(styles.bar, collapsed && styles.collapsed)}>
       {!collapsed && leading}
-      <span>⠿ drag</span>
+      <span title="drag to move">⠿</span>
       {/* hidden, not unmounted: the sliders' live state has to outlive a collapse */}
       <div className={styles.sliders} hidden={collapsed}>
         <OpacitySlider
@@ -27,7 +27,7 @@ export function AppBar({ title, collapsed, onToggle, leading }: Props) {
           fallback={0.6}
         />
       </div>
-      {collapsed && <span className={styles.title}>{title}</span>}
+      <span className={styles.title}>{title}</span>
       <button
         type="button"
         title={collapsed ? 'expand' : 'collapse to a bar'}
