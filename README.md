@@ -28,6 +28,20 @@ copy; only code changes need a rebuild.
 Opening the dev URL in a plain browser works too: no app bar, an opaque page and a pop-out
 button, with the rotations bundled by Vite instead of read by Electron.
 
+## Smoke tests
+
+`npm run test:e2e` launches the real built app with Playwright and clicks through it: the picker,
+opening and remembering a rotation, window sizing, the legend and compact view, the user folder,
+"Edit a copy" and live reload of files written to your folder. It is separate from `npm test`.
+
+- It builds into its own folder, `e2e/.app`, never `out/`, so a running dev session is left alone.
+  The starter rotations are the small fixtures in `e2e/fixtures/rotations`, not `rotations/`.
+- Each test gets a fresh app with a throwaway user-data folder in the temp directory, deleted
+  afterwards, so your own settings and rotations are never touched. Opening Explorer is replaced
+  by a recorder.
+- The real always-on-top window flashes up on screen for a moment while each test runs.
+- No browsers to install: Playwright drives the Electron that `npm install` already fetched.
+
 ## Adding a rotation
 
 One team per file: `rotations/<game>/<members-in-field-order>.json`, kebab-case, in slot order

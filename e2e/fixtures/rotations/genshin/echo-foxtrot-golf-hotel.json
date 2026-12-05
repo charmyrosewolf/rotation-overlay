@@ -1,0 +1,23 @@
+{
+  "label": "Echo Quickswap",
+  "order": 2,
+  "variants": [
+    {
+      "id": "standard",
+      "label": "Standard",
+      "units": [
+        {
+          "icon": "🌿",
+          "name": "Echo opener",
+          "summary": "skill, swap",
+          "steps": [
+            [
+              { "type": "skill", "label": "Skill" },
+              { "type": "swap", "label": "Swap" }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "label": "India Resonance",
+  "order": 1,
+  "variants": [
+    {
+      "id": "standard",
+      "label": "Standard",
+      "units": [
+        {
+          "icon": "❄️",
+          "name": "India opener",
+          "summary": "skill, lib",
+          "steps": [
+            [
+              { "type": "skill", "label": "Skill" },
+              { "type": "lib", "label": "Lib" }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

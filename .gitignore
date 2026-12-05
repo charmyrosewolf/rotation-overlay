@@ -2,3 +2,5 @@
 node_modules/
 out/
 dist/
+e2e/.app/
+e2e/.results/

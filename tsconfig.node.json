@@ -24,6 +24,8 @@
     "src/renderer/src/test/provided.d.ts",
     "electron.vite.config.ts",
     "vitest.config.ts",
-    "vitest.global-setup.ts"
+    "vitest.global-setup.ts",
+    "playwright.config.ts",
+    "e2e/**/*.ts"
   ]
 }

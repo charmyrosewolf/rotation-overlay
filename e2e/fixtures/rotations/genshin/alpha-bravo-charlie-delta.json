@@ -1,0 +1,47 @@
+{
+  "label": "Alpha Hypercarry",
+  "order": 1,
+  "variants": [
+    {
+      "id": "standard",
+      "label": "Standard",
+      "units": [
+        {
+          "icon": "🔥",
+          "name": "Alpha opener",
+          "summary": "skill, burst",
+          "steps": [
+            [
+              { "type": "skill", "label": "Skill" },
+              { "type": "burst", "label": "Burst" }
+            ],
+            [{ "type": "normal", "label": "N3" }, { "note": "keep it short" }]
+          ]
+        },
+        {
+          "icon": "💧",
+          "name": "Bravo support",
+          "summary": "skill",
+          "steps": [[{ "type": "skill", "label": "Skill" }]]
+        }
+      ]
+    },
+    {
+      "id": "burst-window",
+      "label": "Burst window",
+      "units": [
+        {
+          "icon": "⚡",
+          "name": "Charlie burst setup",
+          "summary": "burst, swap",
+          "steps": [
+            [
+              { "type": "burst", "label": "Burst" },
+              { "type": "swap", "label": "Swap" }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
