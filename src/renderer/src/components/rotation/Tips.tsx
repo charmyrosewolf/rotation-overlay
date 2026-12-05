@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import * as styles from './Tips.css'
 
 // split() with a capture group alternates text / captured, so odd parts are the bold ones.
@@ -10,13 +10,12 @@ type Props = { tips: string[] }
 
 export function Tips({ tips }: Props) {
   return (
-    <div className={styles.tips}>
+    <ul className={styles.tips}>
       {tips.map((tip, i) => (
-        <Fragment key={i}>
-          {i > 0 && ' · '}
+        <li key={i} className={styles.tip}>
           {bold(tip)}
-        </Fragment>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }

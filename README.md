@@ -87,7 +87,7 @@ filename is the members; neither is repeated inside the file.
   `cryo`), which tints the unit's card. It is an error in any other game's file.
 - A card shows the unit's place in the rotation. A step is one row of chips and
   `{ "note": … }` items, numbered only when a unit has more than one.
-- Tips join with ` · `; `**bold**` is their only markup.
+- Each tip is its own line; `**bold**` is their only markup.
 - Every object is strict: an unknown key is an error. A bad file is listed on the picker under its
   game as a card naming the file and the failing field (an unknown folder or a loose file goes
   under "Other"), and the other teams keep working. An open team whose file goes bad shows its

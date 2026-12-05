@@ -11,6 +11,7 @@ export const bar = style({
   margin: `-4px 0 ${vars.gap}`,
   fontSize: '12px',
   color: vars.dim,
+  textShadow: vars.appTextShadow,
   ...appRegion('drag'),
   cursor: 'move'
 })

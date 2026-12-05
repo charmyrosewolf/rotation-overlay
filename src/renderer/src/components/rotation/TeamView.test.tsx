@@ -95,9 +95,9 @@ describe('TeamView variants', () => {
 })
 
 describe('TeamView tips', () => {
-  it('renders the active variant tips as one line', () => {
+  it('renders the active variant tips, one per line', () => {
     const { container } = render(<TeamView {...props()} />)
-    expect(tipsEl(container)?.textContent).toBe('a b · c')
+    expect(Array.from(tipsEl(container)!.children, (li) => li.textContent)).toEqual(['a b', 'c'])
   })
 
   it('draws the tips after the last unit', () => {
