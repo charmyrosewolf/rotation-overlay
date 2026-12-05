@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { IPC } from '../shared/ipc'
 import { WINDOW_SIZE } from '../shared/window'
 import { listRotations, watchRotations } from './rotations'
-import { nextFullSize, type Size } from './windowSize'
+import { fitHeight, nextWidth } from './windowSize'
 
 let stopWatching: (() => void) | undefined
 
@@ -24,15 +24,13 @@ function createWindow(): void {
   })
   win.setAlwaysOnTop(true, 'screen-saver') // stays over borderless games
 
-  let full: Size = [0, 0]
-  ipcMain.on(IPC.collapse, (_e, height: number) => {
-    const [w, h] = win.getSize()
-    if (w === undefined || h === undefined) return
-    full = nextFullSize(full, [w, h])
-    win.setSize(full[0], height)
-  })
-  ipcMain.on(IPC.expand, () => {
-    if (full[0]) win.setSize(full[0], full[1])
+  let width: number = WINDOW_SIZE.width
+  ipcMain.on(IPC.fit, (_e, content: unknown) => {
+    const height = fitHeight(Number(content), WINDOW_SIZE.height)
+    const [w] = win.getSize()
+    if (height === undefined || w === undefined) return
+    width = nextWidth(width, w)
+    win.setSize(width, height)
   })
 
   const dir = join(app.getAppPath(), 'rotations')

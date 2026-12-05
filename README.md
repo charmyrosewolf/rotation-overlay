@@ -5,7 +5,8 @@ teams), coloured chips per action, a legend with each action's key, a collapse-t
 two opacity sliders. Rotations are plain JSON files under `rotations/`, read at runtime, so
 editing one updates the open window without a rebuild. A compact toggle (☰) on a rotation cuts
 each unit to its number, name and summary for mid-fight glances; a unit with no `summary` keeps its
-steps, and the legend and tips are hidden. The choice is remembered. Electron + electron-vite + React, styled
+steps, and the legend and tips are hidden. The choice is remembered. The window is as tall as
+what it shows, up to 760px (taller content scrolls), and its width is yours to resize. Electron + electron-vite + React, styled
 with Vanilla Extract and one theme, `src/renderer/src/styles/theme.css.ts`.
 
 ![The overlay over Wuthering Waves, showing the Augusta · Iuno team's rotation](assets/screenshot.webp)

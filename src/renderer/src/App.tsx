@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { WINDOW_SIZE } from '../../shared/window'
 import * as styles from './App.css'
 import { AppBar } from './components/bar/AppBar'
@@ -8,14 +8,11 @@ import { Legend } from './components/legend/Legend'
 import { BackButton, GameList, TeamList } from './components/picker/Picker'
 import { FileError } from './components/rotation/FileError'
 import { TeamView } from './components/rotation/TeamView'
-import { useCollapse } from './hooks/useCollapse'
+import { useFitWindow } from './hooks/useFitWindow'
 import { useNavigation, type Shown } from './hooks/useNavigation'
 import { useRotations } from './hooks/useRotations'
 import { isBoolean, useStoredState } from './hooks/useStoredState'
 import { cx } from './styles/cx'
-
-// collapsed, the page is only the bar, so the body is the bar plus its own padding
-const measureBody = () => document.body.getBoundingClientRect().height
 
 // a popup dodges the browser's minimum width for normal windows
 const popOut = () =>
@@ -57,7 +54,10 @@ export function App() {
   const appMode = window.overlay !== undefined
   const loaded = useRotations()
   const { shown, errorCount, pickGame, pickTeam, pickVariant, back } = useNavigation(loaded)
-  const { collapsed, toggle } = useCollapse(measureBody)
+  // not stored: the window always opens expanded
+  const [collapsed, setCollapsed] = useState(false)
+  const toggle = useCallback(() => setCollapsed((c) => !c), [])
+  useFitWindow()
   const [compact, setCompact] = useStoredState('compact', false, isBoolean)
 
   // the app bar holds it in the app; a browser has no bar, so it heads the top row

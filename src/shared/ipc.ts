@@ -1,6 +1,5 @@
 export const IPC = {
-  collapse: 'collapse',
-  expand: 'expand',
+  fit: 'fit',
   rotationsList: 'rotations:list',
   rotationsChanged: 'rotations:changed'
 } as const

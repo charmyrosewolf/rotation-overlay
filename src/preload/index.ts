@@ -3,8 +3,7 @@ import { IPC } from '../shared/ipc'
 import type { OverlayApi, RawFile } from './api'
 
 const api: OverlayApi = {
-  collapse: (height) => ipcRenderer.send(IPC.collapse, height),
-  expand: () => ipcRenderer.send(IPC.expand),
+  fit: (height) => ipcRenderer.send(IPC.fit, height),
   rotations: {
     list: () => ipcRenderer.invoke(IPC.rotationsList),
     onChange(cb) {

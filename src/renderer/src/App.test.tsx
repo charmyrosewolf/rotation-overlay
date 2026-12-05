@@ -338,14 +338,37 @@ describe('App collapse', () => {
   const bar = () => screen.getByTitle('expand').parentElement!
   const collapse = () => userEvent.click(screen.getByTitle('collapse to a bar'))
 
-  it('hides the page and sends the body height, rounded up', async () => {
+  it('hides the page, and the window then fits the body height, rounded up', async () => {
     store('lastTeam', 'wuwa/alpha')
-    const { overlay } = stubOverlay([alpha, beta])
+    const { overlay, resize } = stubOverlay([alpha, beta])
+    const body = vi
+      .spyOn(document.body, 'getBoundingClientRect')
+      .mockReturnValue({ height: 400.5 } as DOMRect)
     await mountApp()
-    vi.spyOn(document.body, 'getBoundingClientRect').mockReturnValue({ height: 33.2 } as DOMRect)
+    expect(overlay.fit).toHaveBeenLastCalledWith(401)
+    body.mockReturnValue({ height: 33.2 } as DOMRect)
     await collapse()
-    expect(overlay.collapse).toHaveBeenCalledExactlyOnceWith(34)
+    resize()
+    expect(overlay.fit).toHaveBeenLastCalledWith(34)
     expect(screen.getByRole('heading', { name: /🌀 A1$/u, hidden: true })).not.toBeVisible()
+    body.mockReturnValue({ height: 400.5 } as DOMRect)
+    await userEvent.click(screen.getByTitle('expand'))
+    resize()
+    expect(overlay.fit).toHaveBeenLastCalledWith(401)
+  })
+
+  it('starts expanded and stores nothing, so a re-mount is expanded too', async () => {
+    store('lastTeam', 'wuwa/alpha')
+    stubOverlay([alpha])
+    const first = render(<App />)
+    await act(async () => {})
+    await collapse()
+    expect(screen.getByTitle('expand')).toBeInTheDocument()
+    first.unmount()
+
+    expect(localStorage.getItem('collapsed')).toBeNull()
+    await mountApp()
+    expect(screen.getByTitle('collapse to a bar')).toBeInTheDocument()
   })
 
   // the page's body background keys off this class
