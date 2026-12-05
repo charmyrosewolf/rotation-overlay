@@ -57,8 +57,9 @@ describe('TeamView variants', () => {
     const { container } = render(<TeamView {...props(onSolo)} />)
     expect(screen.queryByRole('button', { name: 'Standard' })).not.toBeInTheDocument()
     expect(screen.queryAllByRole('button')).toHaveLength(0)
-    // the unit cards are all there is: no tab row in front of them
-    expect(container.firstElementChild?.firstElementChild?.tagName).toBe('SECTION')
+    // the heading, then the unit cards: no tab row between them
+    expect(container.firstElementChild?.firstElementChild?.tagName).toBe('H1')
+    expect(container.firstElementChild?.children[1]?.tagName).toBe('SECTION')
   })
 
   it('draws a tab per variant and reports the clicked variant id', async () => {
@@ -161,6 +162,27 @@ describe('TeamView marking', () => {
     expect(markedFlags(container)).toEqual([false, true, false])
     rerender(<TeamView {...props({ team: { ...team, id: 'wuwa/other' } })} />)
     expect(markedFlags(container)).toEqual([false, false, false])
+  })
+})
+
+describe('TeamView heading', () => {
+  it('heads the view with the team label, in full and compact views', () => {
+    for (const compact of [false, true]) {
+      const { unmount } = render(<TeamView {...props({ compact })} />)
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Mornye')
+      unmount()
+    }
+  })
+
+  it('comes before the variant tabs and does not change with the variant', () => {
+    const { rerender } = render(<TeamView {...props()} />)
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1.compareDocumentPosition(screen.getByRole('button', { name: 'Standard' }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    )
+    rerender(<TeamView {...props({ variant: practice })} />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Mornye$/)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 })
 

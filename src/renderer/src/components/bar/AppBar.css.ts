@@ -21,10 +21,9 @@ export const collapsed = style({ margin: 0 })
 
 globalStyle(`${bar} input, ${bar} button`, appRegion('no-drag'))
 
-// set-once controls: two ~36px sliders, so the title keeps the room
 export const sliders = style({
   display: 'flex',
-  flex: '0 0 76px',
+  flex: 1,
   minWidth: 0,
   gap: vars.gap,
   selectors: {

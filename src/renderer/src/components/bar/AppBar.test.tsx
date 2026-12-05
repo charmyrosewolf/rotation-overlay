@@ -21,12 +21,12 @@ afterEach(() => {
 })
 
 describe('AppBar expanded', () => {
-  it('shows the drag handle, both sliders and the title', () => {
+  it('shows the drag handle and both sliders, and no title', () => {
     mount()
     expect(screen.getByTitle('drag to move')).toHaveTextContent(/^⠿$/)
     expect(bgSlider()).toBeVisible()
     expect(cardSlider()).toBeVisible()
-    expect(screen.getByText('Cartethyia')).toBeVisible()
+    expect(screen.queryByText('Cartethyia')).not.toBeInTheDocument()
   })
 
   it('has no text saying "drag"', () => {

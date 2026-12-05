@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Team } from '../../data/loadRotations'
 import type { Variant } from '../../data/schema'
 import { Tabs } from '../nav/Tabs'
+import * as styles from './TeamView.css'
 import { Tips } from './Tips'
 import { UnitCard } from './UnitCard'
 
@@ -36,6 +37,7 @@ function Units({ variant, compact }: UnitsProps) {
 export function TeamView({ team, variant, onSelectVariant, compact = false }: Props) {
   return (
     <div>
+      <h1 className={styles.heading}>{team.label}</h1>
       {/* nothing to switch between with one variant */}
       {team.variants.length > 1 && (
         <Tabs items={team.variants} activeId={variant.id} onSelect={onSelectVariant} />
