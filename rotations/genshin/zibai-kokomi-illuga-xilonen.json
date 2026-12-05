@@ -51,7 +51,7 @@
           "icon": "🌙",
           "name": "Zibai",
           "element": "geo",
-          "summary": "E, N4, Q",
+          "summary": "E, N1 Q, Normals, Stride, again",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
@@ -59,17 +59,28 @@
               { "note": "Lunar Phase Shift" }
             ],
             [
-              { "type": "normal", "label": "Normal ×4" },
-              { "type": "burst", "label": "Burst" }
+              { "type": "normal", "label": "Normal" },
+              { "type": "burst", "label": "Burst" },
+              { "note": "no Burst: Normal ×4" }
+            ],
+            [
+              { "type": "normal", "label": "spam Normal" },
+              { "note": "till Stride is ready" }
+            ],
+            [
+              { "type": "skill", "label": "Stride" },
+              { "note": "then Normal ×4, spam, Stride again while the mode lasts" }
             ]
-          ]
+          ],
+          "note": "repeat from Kokomi"
         }
       ],
       "tips": [
         "**Moonstone Anchor** drops at battle start (Menacing) — put Zibai on it right away",
-        "**Radiant Cocoon**: swap to Kokomi, her Q heals the party through her NAs; heal the cocooned unit to full to free them",
-        "Zibai's Q fits inside Illuga's **20s**",
-        "Combo adapted from the KQM order"
+        "**Radiant Cocoon**: swap to Kokomi, after her Q her Normals heal the whole party; heal the cocooned unit to full to free them",
+        "Kokomi's Hydro is what turns the Crystallize into **Lunar-Crystallize**",
+        "**Stride** is Zibai's E once Spirit Steed's Stride is ready",
+        "Zibai's Q fits inside Illuga's **20s**"
       ]
     }
   ]

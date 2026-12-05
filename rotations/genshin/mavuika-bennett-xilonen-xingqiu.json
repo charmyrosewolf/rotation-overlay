@@ -1,0 +1,110 @@
+{
+  "label": "🔥 Mavuika · Vaporize",
+  "order": 16,
+  "variants": [
+    {
+      "id": "standard",
+      "label": "Radiant Moongecko 7.2",
+      "units": [
+        {
+          "icon": "🏍️",
+          "name": "Mavuika · Opener",
+          "element": "pyro",
+          "summary": "tap E once",
+          "steps": [
+            [
+              { "type": "skill", "label": "tap Skill" },
+              { "note": "the Ring follows whoever is out" }
+            ]
+          ]
+        },
+        {
+          "icon": "🩹",
+          "name": "Bennett",
+          "element": "pyro",
+          "summary": "E, Q when it's up",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "burst", "label": "Burst" },
+              { "note": "when it's up" }
+            ]
+          ]
+        },
+        {
+          "icon": "🎧",
+          "name": "Xilonen",
+          "element": "geo",
+          "summary": "E, N2",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "normal", "label": "Normal ×2" }
+            ]
+          ]
+        },
+        {
+          "icon": "🌧️",
+          "name": "Xingqiu",
+          "element": "hydro",
+          "summary": "E · else Q N1 if up",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "move", "label": "Dash" }
+            ],
+            [
+              { "note": "E down, Q up:" },
+              { "type": "burst", "label": "Burst" },
+              { "type": "normal", "label": "Normal" },
+              { "type": "move", "label": "Dash" }
+            ]
+          ]
+        },
+        {
+          "icon": "🏍️",
+          "name": "Mavuika",
+          "element": "pyro",
+          "summary": "Q, 6×(CA D N1), E, 3×CA",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "move", "label": "Grab shard" },
+              { "note": "the Crystallize one" }
+            ],
+            [
+              { "type": "burst", "label": "Burst" },
+              { "note": "not lit yet: Normals till it is" }
+            ],
+            [
+              { "type": "charged", "label": "Charged" },
+              { "type": "move", "label": "Dash" },
+              { "type": "normal", "label": "Normal" },
+              { "note": "×6" }
+            ],
+            [
+              { "type": "charged", "label": "Charged" },
+              { "type": "move", "label": "Dash" },
+              { "type": "normal", "label": "Normal" },
+              { "type": "skill", "label": "Skill" },
+              { "note": "loop 2 on: Skill first" }
+            ],
+            [
+              { "type": "charged", "label": "Charged ×3" }
+            ]
+          ],
+          "note": "repeat from Bennett"
+        }
+      ],
+      "tips": [
+        "Fights start with **empty Bursts**: loop 1 has no Bennett Q, so the first bike string goes without his buff. **Don't wait** for a second Bennett E",
+        "**Stay in Bennett's field** on the bike",
+        "**Moongecko**: break the Moonstone Anchor first, Xilonen E N2 on it, then the whole bike string",
+        "**Keep Xilonen's Q for the Radiant Cocoon**: the rotation never uses it, and it finishes the heal to full"
+      ]
+    }
+  ]
+}

@@ -10,13 +10,17 @@
           "icon": "🤖",
           "name": "Ineffa",
           "element": "electro",
-          "summary": "E, Q",
+          "summary": "Q if up · else E N1",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
-              { "type": "skill", "label": "Skill" },
               { "type": "burst", "label": "Burst" },
-              { "note": "off-field Electro fills the gaps" }
+              { "note": "when it's up" }
+            ],
+            [
+              { "note": "no Burst:" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "normal", "label": "Normal" }
             ]
           ]
         },
@@ -24,15 +28,18 @@
           "icon": "🌊",
           "name": "Columbina",
           "element": "hydro",
-          "summary": "Q, E",
+          "summary": "E Q if up · else E N1",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
               { "type": "burst", "label": "Burst" },
-              { "note": "Lunar Domain first" }
+              { "note": "when it's up" }
             ],
             [
-              { "type": "skill", "label": "Skill" }
+              { "note": "no Burst:" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "normal", "label": "Normal" }
             ]
           ]
         },
@@ -40,13 +47,16 @@
           "icon": "🌪️",
           "name": "Sucrose",
           "element": "anemo",
-          "summary": "E, N2 · N2C to finish",
+          "summary": "E N2, Q when it's up",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
               { "type": "skill", "label": "Skill" },
-              { "type": "normal", "label": "Normal ×2" },
-              { "note": "Q when ready" }
+              { "type": "normal", "label": "Normal ×2" }
+            ],
+            [
+              { "type": "burst", "label": "Burst" },
+              { "note": "when it's up" }
             ]
           ]
         },
@@ -54,26 +64,53 @@
           "icon": "🏮",
           "name": "Flins",
           "element": "electro",
-          "summary": "2E, string, stay on field",
+          "summary": "2E, N4D N3 Q, N4 E Q, N4D N4",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
-              { "type": "skill", "label": "Skill ×2" },
-              { "note": "Manifest Flame" }
+              { "type": "skill", "label": "Skill" },
+              { "type": "skill", "label": "Spearstorm" }
             ],
             [
-              { "type": "normal", "label": "Normal string" },
-              { "type": "burst", "label": "Burst" },
-              { "note": "N4D N3 sQ N4 E sQ 2(N4D)" }
+              { "type": "normal", "label": "Normal ×4" },
+              { "type": "move", "label": "Dash" },
+              { "type": "normal", "label": "Normal ×3" },
+              { "type": "burst", "label": "Symphony" },
+              { "note": "if it's up" }
+            ],
+            [
+              { "type": "normal", "label": "Normal ×4" },
+              { "type": "skill", "label": "Spearstorm" },
+              { "type": "burst", "label": "Symphony" },
+              { "note": "if it's up" }
+            ],
+            [
+              { "type": "normal", "label": "Normal ×4" },
+              { "type": "move", "label": "Dash" },
+              { "type": "normal", "label": "Normal ×4" }
             ]
           ]
+        },
+        {
+          "icon": "🌪️",
+          "name": "Sucrose",
+          "element": "anemo",
+          "summary": "N2, charged",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "normal", "label": "Normal ×2" },
+              { "type": "charged", "label": "Charged" }
+            ]
+          ],
+          "note": "repeat from Ineffa"
         }
       ],
       "tips": [
-        "Burst **Columbina first**: her domain is the Lunar bonus",
-        "Keep **Electro** landing to drain the boss's Courage bar — Ineffa covers the gaps between Flins' strings",
-        "Sucrose Q when ready; Ineffa & Columbina **alternate Qs**",
-        "Rotation from the KQM sim DB (~19s)"
+        "Fights start with **empty Bursts**: loop 1 is all Skills, and each Burst goes in once it lights up",
+        "**Sucrose after Ineffa and Columbina**: her E swirls Electro and Hydro",
+        "**Spearstorm** is Flins' E while Manifest Flame is up; his Q is the cheaper **Symphony** for 6s after it",
+        "Keep **Electro** landing so the boss's Courage bar can't fill; Ineffa covers the gaps between Flins' strings"
       ]
     }
   ]

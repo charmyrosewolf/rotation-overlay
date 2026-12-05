@@ -93,24 +93,15 @@
           "icon": "💧",
           "name": "Furina",
           "element": "hydro",
-          "summary": "E, Q",
-          "steps": [
-            [
-              { "type": "swap", "label": "Swap" },
-              { "type": "skill", "label": "Skill" },
-              { "type": "burst", "label": "Burst" }
-            ]
-          ]
-        },
-        {
-          "icon": "🦅",
-          "name": "Citlali",
-          "element": "cryo",
-          "summary": "E",
+          "summary": "E, Q from loop 2",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
               { "type": "skill", "label": "Skill" }
+            ],
+            [
+              { "type": "burst", "label": "Burst" },
+              { "note": "from loop 2, when it's up" }
             ]
           ]
         },
@@ -118,12 +109,29 @@
           "icon": "🍳",
           "name": "Escoffier",
           "element": "cryo",
-          "summary": "E, Q",
+          "summary": "E N1, Q from loop 2",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
               { "type": "skill", "label": "Skill" },
-              { "type": "burst", "label": "Burst" }
+              { "type": "normal", "label": "Normal" }
+            ],
+            [
+              { "type": "burst", "label": "Burst" },
+              { "note": "from loop 2, when it's up" }
+            ]
+          ]
+        },
+        {
+          "icon": "🦅",
+          "name": "Citlali",
+          "element": "cryo",
+          "summary": "E, N1",
+          "steps": [
+            [
+              { "type": "swap", "label": "Swap" },
+              { "type": "skill", "label": "Skill" },
+              { "type": "normal", "label": "Normal" }
             ]
           ]
         },
@@ -131,12 +139,22 @@
           "icon": "🗡️",
           "name": "Skirk",
           "element": "cryo",
-          "summary": "tap E, Q, then NAs",
+          "summary": "tap E, N2 D N2 D N2, Q, NAs",
           "steps": [
             [
               { "type": "swap", "label": "Swap" },
-              { "type": "skill", "label": "tap Skill" },
-              { "type": "burst", "label": "Burst" }
+              { "type": "skill", "label": "tap Skill" }
+            ],
+            [
+              { "type": "normal", "label": "Normal ×2" },
+              { "type": "move", "label": "Dash" },
+              { "type": "normal", "label": "Normal ×2" },
+              { "type": "move", "label": "Dash" },
+              { "type": "normal", "label": "Normal ×2" }
+            ],
+            [
+              { "type": "burst", "label": "Burst" },
+              { "note": "ready after those six Normals" }
             ],
             [
               { "type": "normal", "label": "spam Normal" }
@@ -145,6 +163,7 @@
         }
       ],
       "tips": [
+        "Fights start with **empty Bursts**: Furina's and Escoffier's Qs come in from loop 2; Skirk's runs on Serpent's Subtlety, so hers is ready on loop 1",
         "Break **both Pyro horns**: Furina's Hydro + Escoffier's shred spend their Pyro → a big hit, and the horns stay down a while"
       ]
     }
