@@ -98,7 +98,7 @@ export function App() {
     )
 
   return (
-    <div className={cx(appMode ? styles.app : styles.browser, collapsed && styles.collapsed)}>
+    <div className={appMode ? styles.app : styles.browser}>
       {appMode && (
         <AppBar
           leading={backButton}

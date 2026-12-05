@@ -1,20 +1,17 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 import { vars } from './styles/theme.css'
 
-// no rules of their own: the page background below keys off them
+// no rules of their own: the page background below keys off it
 export const app = style({})
-export const collapsed = style({})
 
 // browser: an opaque page with flat text
 export const browser = style({
   vars: { [vars.appPanel]: vars.card, [vars.appTextShadow]: 'none' }
 })
 
-// app: the window is transparent, so the page lets the game through at --a; collapsed, it is
-// denser so the bar's title stays readable. html + :where keeps both at (0,0,2): over the body
-// rule in the global styles, and the collapsed one wins by order
+// app: the window is transparent, so the page lets the game through at --a, collapsed or not.
+// html + :where puts it at (0,0,2), over the body rule in the global styles
 globalStyle(`html body:where(:has(${app}))`, { background: vars.appBg })
-globalStyle(`html body:where(:has(${app}${collapsed}))`, { background: vars.appBgCollapsed })
 
 export const top = style({
   display: 'flex',

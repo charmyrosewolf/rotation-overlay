@@ -42,8 +42,7 @@ export const vars = createGlobalThemeContract({
   shadow: 'shadow',
   appBg: 'app-bg',
   appPanel: 'app-panel',
-  appTextShadow: 'app-text-shadow',
-  appBgCollapsed: 'app-bg-collapsed'
+  appTextShadow: 'app-text-shadow'
 })
 
 // raw colours, exported so the contrast test reads what the styles use
@@ -96,6 +95,5 @@ createGlobalTheme(':root', vars, {
   shadow: '#000',
   appBg: `rgb(from ${vars.bg} r g b / ${vars.a})`,
   appPanel: `rgb(from ${vars.card} r g b / ${vars.c})`,
-  appTextShadow: `0 1px 2px ${vars.shadow}`,
-  appBgCollapsed: `rgb(from ${vars.bg} r g b / max(${vars.a}, .7))`
+  appTextShadow: `0 1px 2px ${vars.shadow}`
 })

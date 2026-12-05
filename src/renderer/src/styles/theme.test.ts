@@ -16,7 +16,12 @@ it('keeps every token at its original CSS variable name', () => {
   expect(vars.element.cryo).toBe('var(--cryo)')
   expect(vars.chipInk).toBe('var(--chip-ink)')
   expect(vars.appPanel).toBe('var(--app-panel)')
-  expect(vars.appBgCollapsed).toBe('var(--app-bg-collapsed)')
+})
+
+it('has one page background token, with no collapsed variant', () => {
+  expect(vars.appBg).toBe('var(--app-bg)')
+  expect(vars).not.toHaveProperty('appBgCollapsed')
+  expect(raw).not.toHaveProperty('appBgCollapsed')
 })
 
 // WCAG relative luminance and contrast ratio

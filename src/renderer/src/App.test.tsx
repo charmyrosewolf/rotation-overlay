@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RawFile } from '../../preload/api'
 import { App } from './App'
-import { collapsed } from './App.css'
 import { marked } from './components/rotation/UnitCard.css'
 import { installOverlay } from './test/overlay'
 import { resetRootVars } from './test/rootVars'
@@ -438,17 +437,18 @@ describe('App collapse', () => {
     expect(screen.getByTitle('collapse to a bar')).toBeInTheDocument()
   })
 
-  // the page's body background keys off this class
-  it('marks its root collapsed while collapsed, and only then', async () => {
+  // the page background is the slider's value either way
+  it('keeps the same root class collapsed and expanded', async () => {
     store('lastTeam', 'wuwa/alpha')
     stubOverlay([alpha])
     const container = await mountApp()
     const root = () => container.firstElementChild
-    expect(root()).not.toHaveClass(collapsed)
+    const expanded = root()?.className
+    expect(expanded).toBeTruthy()
     await collapse()
-    expect(root()).toHaveClass(collapsed)
+    expect(root()?.className).toBe(expanded)
     await userEvent.click(screen.getByTitle('expand'))
-    expect(root()).not.toHaveClass(collapsed)
+    expect(root()?.className).toBe(expanded)
   })
 
   it('keeps the marked card through a collapse and an expand', async () => {
