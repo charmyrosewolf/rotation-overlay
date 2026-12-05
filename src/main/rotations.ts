@@ -91,7 +91,9 @@ export function watchSources(
         const mine = ++pushes
         try {
           // the other folder may not have changed yet, so list it once
-          latest[other] ??= await listRotations(dirs[other])
+          // fill only an empty slot: the other watcher may have stored a newer list meanwhile
+          const listed = latest[other] ?? (await listRotations(dirs[other]))
+          latest[other] ??= listed
         } catch (e) {
           if (!stopped) console.error(`rotation list failed for ${dirs[other]}:`, e)
           return

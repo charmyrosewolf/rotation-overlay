@@ -262,6 +262,36 @@ describe('two folders', () => {
     expect(calls.at(-1)?.find((f) => f.source === 'user')?.text).toBe('b2')
   }, 10_000)
 
+  it('keeps the newer list of the other folder when an older listing of it resolves late', async () => {
+    await put('wuwa/a.json', 'a1')
+    await putUser('wuwa/b.json', 'b1')
+    const calls: RawFile[][] = []
+    // the 2nd read is A's callback listing B (never listed yet); it reads 'b1', then stalls
+    let reads = 0
+    let release!: () => void
+    const held = new Promise<void>((resolve) => (release = resolve))
+    let stalled!: () => void
+    const bStalled = new Promise<void>((resolve) => (stalled = resolve))
+    hooks.afterRead = async () => {
+      if (++reads !== 2) return
+      stalled()
+      await held
+    }
+    stops.push(watchSources({ starter: dir, user }, (files) => calls.push(files), 40))
+    await put('wuwa/a.json', 'a2')
+    await bStalled
+    await putUser('wuwa/b.json', 'b2') // B's own watcher pushes the newer list
+    await vi.waitFor(() => expect(calls.length).toBe(1), 3000)
+    release() // the older listing of B lands now
+    await sleep(100)
+    await put('wuwa/a.json', 'a3')
+    await vi.waitFor(() => expect(calls.length).toBe(2), 3000)
+    expect(calls.at(-1)).toEqual([
+      { file: 'wuwa/a.json', text: 'a3', source: 'starter' },
+      { file: 'wuwa/b.json', text: 'b2', source: 'user' }
+    ])
+  }, 10_000)
+
   it('fires nothing for a write after stop()', async () => {
     const calls: RawFile[][] = []
     const stop = watchSources({ starter: dir, user }, (files) => calls.push(files), 40)
