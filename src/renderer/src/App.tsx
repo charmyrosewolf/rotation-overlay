@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { WINDOW_SIZE } from '../../shared/window'
 import * as styles from './App.css'
 import { AppBar } from './components/bar/AppBar'
+import { CompactToggle } from './components/bar/CompactToggle'
 import { CollapsedBar } from './components/bar/CollapsedBar'
 import { Legend } from './components/legend/Legend'
 import { BackButton, GameList, TeamList } from './components/picker/Picker'
@@ -10,6 +11,7 @@ import { TeamView } from './components/rotation/TeamView'
 import { useCollapse } from './hooks/useCollapse'
 import { useNavigation, type Shown } from './hooks/useNavigation'
 import { useRotations } from './hooks/useRotations'
+import { isBoolean, useStoredState } from './hooks/useStoredState'
 import { cx } from './styles/cx'
 
 // collapsed, the page is only the bar, so the body is the bar plus its own padding
@@ -56,6 +58,7 @@ export function App() {
   const loaded = useRotations()
   const { shown, errorCount, pickGame, pickTeam, pickVariant, back } = useNavigation(loaded)
   const { collapsed, toggle } = useCollapse(measureBody)
+  const [compact, setCompact] = useStoredState('compact', false, isBoolean)
 
   // the app bar holds it in the app; a browser has no bar, so it heads the top row
   const onTeam = shown.screen === 'rotation' || shown.screen === 'broken'
@@ -67,11 +70,16 @@ export function App() {
     </div>
   )
   // a broken file has no chips to explain, so it gets no legend, and in the app no row at all
+  // the density toggle is for a rotation only; the app bar holds it there, a browser the top row
+  const densityToggle = shown.screen === 'rotation' && (
+    <CompactToggle compact={compact} onToggle={() => setCompact(!compact)} />
+  )
   const teamTop = (legend?: ReactNode) =>
     (legend || !appMode) && (
       <div className={styles.top}>
         {!appMode && backButton}
         {legend}
+        {!appMode && densityToggle}
         {!appMode && <PopOut />}
       </div>
     )
@@ -81,6 +89,7 @@ export function App() {
       {appMode && (
         <AppBar
           leading={backButton}
+          actions={densityToggle}
           title={barTitle(shown)}
           collapsed={collapsed}
           onToggle={toggle}
@@ -107,11 +116,12 @@ export function App() {
         )}
         {shown.screen === 'rotation' && (
           <>
-            {teamTop(<Legend game={shown.team.game} />)}
+            {teamTop(compact ? undefined : <Legend game={shown.team.game} />)}
             <TeamView
               team={shown.team}
               variant={shown.variant}
               onSelectVariant={pickVariant}
+              compact={compact}
             />
           </>
         )}

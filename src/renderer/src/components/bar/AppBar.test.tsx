@@ -100,6 +100,23 @@ describe('AppBar leading slot', () => {
   })
 })
 
+describe('AppBar actions slot', () => {
+  const action = <button type="button">Act</button>
+
+  it('renders before the collapse button when expanded', () => {
+    mount({ actions: action })
+    const act = screen.getByRole('button', { name: 'Act' })
+    expect(act.compareDocumentPosition(screen.getByTitle('collapse to a bar'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    )
+  })
+
+  it('is not in the document while collapsed', () => {
+    mount({ collapsed: true, actions: action })
+    expect(screen.queryByRole('button', { name: 'Act', hidden: true })).not.toBeInTheDocument()
+  })
+})
+
 describe('AppBar controls', () => {
   it('the toggle button calls onToggle once per click', async () => {
     const { onToggle } = mount()

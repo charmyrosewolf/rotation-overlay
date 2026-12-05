@@ -9,12 +9,13 @@ type Props = {
   team: Team
   variant: Variant
   onSelectVariant(id: string): void
+  compact?: boolean
 }
 
-type UnitsProps = { variant: Variant }
+type UnitsProps = { variant: Variant; compact: boolean }
 
 // Holds the mark. TeamView keys it on team + variant, so a switch remounts it unmarked.
-function Units({ variant }: UnitsProps) {
+function Units({ variant, compact }: UnitsProps) {
   const [marked, setMarked] = useState<number | null>(null)
   return (
     <>
@@ -24,6 +25,7 @@ function Units({ variant }: UnitsProps) {
           unit={unit}
           position={i + 1}
           marked={marked === i}
+          compact={compact}
           onClick={() => setMarked(i)}
         />
       ))}
@@ -31,15 +33,15 @@ function Units({ variant }: UnitsProps) {
   )
 }
 
-export function TeamView({ team, variant, onSelectVariant }: Props) {
+export function TeamView({ team, variant, onSelectVariant, compact = false }: Props) {
   return (
     <div>
       {/* nothing to switch between with one variant */}
       {team.variants.length > 1 && (
         <Tabs items={team.variants} activeId={variant.id} onSelect={onSelectVariant} />
       )}
-      <Units key={JSON.stringify([team.id, variant.id])} variant={variant} />
-      {variant.tips?.length ? <Tips tips={variant.tips} /> : null}
+      <Units key={JSON.stringify([team.id, variant.id])} variant={variant} compact={compact} />
+      {!compact && variant.tips?.length ? <Tips tips={variant.tips} /> : null}
     </div>
   )
 }

@@ -413,3 +413,90 @@ describe('App collapse', () => {
     expect(within(bar()).getByText('pick a rotation')).toBeVisible()
   })
 })
+
+describe('App compact mode', () => {
+  const skirkRich = rotation('genshin', 'rich', {
+    label: 'Rich',
+    order: 1,
+    variants: [
+      {
+        id: 'standard',
+        label: 'Standard',
+        tips: ['a tip'],
+        units: [
+          {
+            icon: '🌀',
+            name: 'R1',
+            summary: 'sum one',
+            steps: [[{ type: 'skill', label: 'Skill' }]]
+          },
+          {
+            icon: '🌀',
+            name: 'R2',
+            steps: [[{ type: 'burst', label: 'Burst' }]]
+          }
+        ]
+      }
+    ]
+  })
+  const toggle = () => screen.queryByTitle(/^(compact|full) view$/)
+  const open = async () => {
+    store('lastTeam', 'genshin/rich')
+    stubOverlay([skirkRich, alpha])
+    await mountApp()
+  }
+
+  it('starts full: legend, tips and chips shown, toggle titled compact view', async () => {
+    await open()
+    // the legend's Burst chip and R2's own
+    expect(screen.getAllByText('Burst')).toHaveLength(2)
+    expect(screen.getByText('a tip')).toBeInTheDocument()
+    expect(screen.getAllByText('Skill')).toHaveLength(2)
+    expect(toggle()).toHaveAttribute('title', 'compact view')
+    expect(toggle()).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('compact hides the legend, tips and chips of a unit with a summary, and persists', async () => {
+    await open()
+    await userEvent.click(toggle()!)
+    expect(toggle()).toHaveAttribute('title', 'full view')
+    expect(toggle()).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('sum one')).toBeInTheDocument()
+    expect(screen.queryByText('Skill')).not.toBeInTheDocument()
+    expect(screen.queryByText('a tip')).not.toBeInTheDocument()
+    // R2 has no summary, so its chips stay; the legend's Burst chip is gone
+    expect(screen.getAllByText('Burst')).toHaveLength(1)
+    expect(localStorage.getItem('compact')).toBe('true')
+  })
+
+  it('reads the stored choice at launch', async () => {
+    store('compact', true)
+    await open()
+    expect(screen.queryByText('a tip')).not.toBeInTheDocument()
+    expect(toggle()).toHaveAttribute('title', 'full view')
+  })
+
+  it('keeps the marked card through a density change', async () => {
+    await open()
+    await userEvent.click(screen.getByRole('heading', { name: /R2$/ }))
+    await userEvent.click(toggle()!)
+    const flags = () =>
+      Array.from(document.querySelectorAll('section')).map((s) => s.classList.contains(marked))
+    expect(flags()).toEqual([false, true])
+  })
+
+  it('has no toggle on the games or teams screens', async () => {
+    stubOverlay([alpha, skirk])
+    await mountApp()
+    expect(toggle()).not.toBeInTheDocument()
+    await pick(/Wuthering Waves/)
+    expect(toggle()).not.toBeInTheDocument()
+  })
+
+  it('puts the toggle in the top row in a browser', async () => {
+    store('lastTeam', bundledTeam)
+    await mountApp()
+    expect(appBar()).not.toBeInTheDocument()
+    expect(toggle()?.nextElementSibling).toBe(popOut())
+  })
+})

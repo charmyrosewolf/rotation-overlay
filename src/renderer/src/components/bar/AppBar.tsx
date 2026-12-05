@@ -4,10 +4,16 @@ import * as styles from './AppBar.css'
 import { OpacitySlider } from './OpacitySlider'
 
 // title is a node so the label can be a <CollapsedBar>; a plain string works too.
-// leading goes before the drag handle, and only while expanded.
-type Props = { title: ReactNode; collapsed: boolean; onToggle(): void; leading?: ReactNode }
+// leading goes before the drag handle, actions before the collapse button; both only while expanded.
+type Props = {
+  title: ReactNode
+  collapsed: boolean
+  onToggle(): void
+  leading?: ReactNode
+  actions?: ReactNode
+}
 
-export function AppBar({ title, collapsed, onToggle, leading }: Props) {
+export function AppBar({ title, collapsed, onToggle, leading, actions }: Props) {
   return (
     <div className={cx(styles.bar, collapsed && styles.collapsed)}>
       {!collapsed && leading}
@@ -28,6 +34,7 @@ export function AppBar({ title, collapsed, onToggle, leading }: Props) {
         />
       </div>
       <span className={styles.title}>{title}</span>
+      {!collapsed && actions}
       <button
         type="button"
         title={collapsed ? 'expand' : 'collapse to a bar'}

@@ -163,3 +163,21 @@ describe('TeamView marking', () => {
     expect(markedFlags(container)).toEqual([false, false, false])
   })
 })
+
+describe('TeamView compact', () => {
+  it('hides the tips, keeps the variant tabs and the cards', () => {
+    const { container } = render(<TeamView {...props({ compact: true })} />)
+    expect(tipsEl(container)).toBeNull()
+    expect(screen.getByRole('button', { name: 'Standard' })).toBeInTheDocument()
+    expect(cards(container)).toHaveLength(3)
+  })
+
+  it('keeps the mark when density changes', async () => {
+    const { container, rerender } = render(<TeamView {...props()} />)
+    await clickUnit('Two')
+    rerender(<TeamView {...props({ compact: true })} />)
+    expect(markedFlags(container)).toEqual([false, true, false])
+    rerender(<TeamView {...props()} />)
+    expect(markedFlags(container)).toEqual([false, true, false])
+  })
+})

@@ -5,7 +5,7 @@ import { ELEMENTS } from '../../data/games'
 import type { Unit } from '../../data/schema'
 import { block } from './Note.css'
 import { UnitCard } from './UnitCard'
-import { card as cardClass, edge, marked, position } from './UnitCard.css'
+import { card as cardClass, edge, marked, position, who as who_ } from './UnitCard.css'
 
 const unit: Unit = {
   icon: '🌀',
@@ -130,5 +130,40 @@ describe('UnitCard', () => {
   it("shows a chip's own key", () => {
     mount({ unit: { ...bare, steps: [[{ type: 'skill', label: 'Skill', key: 'hold E' }]] } })
     expect(screen.getByText('hold E')).toBeInTheDocument()
+  })
+})
+
+describe('UnitCard compact', () => {
+  const summaryEl = () => screen.getByText('cut, ult, snip, forte')
+
+  it('shows position, icon, name and summary, and no step rows or note', () => {
+    mount({ compact: true })
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('🌀 Chisa — opener')
+    expect(summaryEl()).toBeInTheDocument()
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+    expect(screen.queryByText('Skill')).not.toBeInTheDocument()
+    expect(screen.queryByText('repeat from Mornye')).not.toBeInTheDocument()
+  })
+
+  it('keeps the step rows of a unit with no summary', () => {
+    mount({ unit: bare, compact: true })
+    expect(screen.getByText('Dash')).toBeInTheDocument()
+  })
+
+  it('still reports a click', async () => {
+    const onClick = vi.fn()
+    mount({ compact: true, onClick })
+    await userEvent.click(summaryEl())
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps number, icon and name in one nowrap span in either view', () => {
+    for (const compact of [false, true]) {
+      const { unmount } = mount({ compact })
+      const who = screen.getByRole('heading', { level: 2 }).firstElementChild!
+      expect(who.textContent).toBe('1🌀 Chisa — opener')
+      expect(who).toHaveClass(who_)
+      unmount()
+    }
   })
 })

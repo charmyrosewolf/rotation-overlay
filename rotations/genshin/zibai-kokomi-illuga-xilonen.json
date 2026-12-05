@@ -15,7 +15,8 @@
             [
               { "type": "swap", "label": "Swap" },
               { "type": "skill", "label": "Skill" },
-              { "note": "Q when ready" }
+              { "type": "burst", "label": "Burst" },
+              { "note": "when ready" }
             ]
           ]
         },
@@ -59,8 +60,7 @@
             ],
             [
               { "type": "normal", "label": "Normal ×4" },
-              { "type": "burst", "label": "Burst" },
-              { "note": "combo adapted from the KQM order" }
+              { "type": "burst", "label": "Burst" }
             ]
           ]
         }
@@ -68,7 +68,8 @@
       "tips": [
         "**Moonstone Anchor** drops at battle start (Menacing) — put Zibai on it right away",
         "**Radiant Cocoon**: swap to Kokomi, her Q heals the party through her NAs; heal the cocooned unit to full to free them",
-        "Zibai's Q fits inside Illuga's **20s**"
+        "Zibai's Q fits inside Illuga's **20s**",
+        "Combo adapted from the KQM order"
       ]
     }
   ]

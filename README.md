@@ -3,7 +3,9 @@
 A small always-on-top window that shows combat rotations next to the game: a picker (games, then
 teams), coloured chips per action, a legend with each action's key, a collapse-to-bar button and
 two opacity sliders. Rotations are plain JSON files under `rotations/`, read at runtime, so
-editing one updates the open window without a rebuild. Electron + electron-vite + React, styled
+editing one updates the open window without a rebuild. A compact toggle (☰) on a rotation cuts
+each unit to its number, name and summary for mid-fight glances; a unit with no `summary` keeps its
+steps, and the legend and tips are hidden. The choice is remembered. Electron + electron-vite + React, styled
 with Vanilla Extract and one theme, `src/renderer/src/styles/theme.css.ts`.
 
 ![The overlay over Wuthering Waves, showing the Augusta · Iuno team's rotation](assets/screenshot.webp)

@@ -36,6 +36,15 @@ export const title = style({
   fontSize: '15px'
 })
 
+// number, icon and name stay on one line; the summary is what wraps
+export const who = style({ whiteSpace: 'nowrap' })
+
+// compact: the summary follows the name and wraps under it when it does not fit
+export const titleCompact = style({
+  flexWrap: 'wrap',
+  justifyContent: 'flex-start'
+})
+
 export const position = style({ marginRight: '6px', color: vars.dim })
 
 export const summary = style({
@@ -43,6 +52,13 @@ export const summary = style({
   fontWeight: 400,
   fontStyle: 'italic',
   textAlign: 'right'
+})
+
+export const summaryCompact = style({
+  color: vars.text,
+  fontStyle: 'normal',
+  fontSize: '13px',
+  textAlign: 'left'
 })
 
 export const rows = style({ margin: 0, padding: 0, listStyle: 'none' })
