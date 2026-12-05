@@ -44,8 +44,6 @@ export const badge = style({
   whiteSpace: 'nowrap'
 })
 
-export const head = style({ display: 'flex', alignItems: 'center', gap: vars.gap })
-
 export const heading = style({ margin: 0, color: vars.text, fontSize: '13px', fontWeight: 600 })
 
 // one line tall; no-drag so it still clicks when its row is a window drag region

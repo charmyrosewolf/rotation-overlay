@@ -1,6 +1,7 @@
 import type { FileProblem, GameGroup } from '../../data/loadRotations'
 import { pop } from '../../App.css'
 import { cx } from '../../styles/cx'
+import { Heading } from '../heading/Heading'
 import { FileError } from '../rotation/FileError'
 import * as styles from './Picker.css'
 
@@ -77,33 +78,30 @@ type TeamListProps = {
   group: GameGroup
   activeTeamId?: string
   onPick(teamId: string): void
-  onBack?: () => void
   onOpenFolder?: () => void
 }
 
-export function TeamList({ group, activeTeamId, onPick, onBack, onOpenFolder }: TeamListProps) {
+export function TeamList({ group, activeTeamId, onPick, onOpenFolder }: TeamListProps) {
   return (
-    <div className={styles.picker}>
-      <div className={styles.head}>
-        {/* no count: the group's errors are listed below, so the badge would repeat them */}
-        {onBack && <BackButton errorCount={0} onClick={onBack} />}
-        <h2 className={styles.heading}>{group.name}</h2>
+    <>
+      <Heading>{group.name}</Heading>
+      <div className={styles.picker}>
+        {group.teams.map((team) => (
+          <button
+            key={team.id}
+            type="button"
+            className={cx(styles.item, team.id === activeTeamId && styles.active)}
+            aria-current={team.id === activeTeamId ? 'true' : undefined}
+            onClick={() => onPick(team.id)}
+          >
+            <span className={styles.name}>{team.label}</span>
+            {team.source === 'user' && <span className={styles.count}>yours</span>}
+          </button>
+        ))}
+        {group.errors.length > 0 && <Problems problems={group.errors} />}
+        {onOpenFolder && <OpenFolder onOpen={onOpenFolder} />}
       </div>
-      {group.teams.map((team) => (
-        <button
-          key={team.id}
-          type="button"
-          className={cx(styles.item, team.id === activeTeamId && styles.active)}
-          aria-current={team.id === activeTeamId ? 'true' : undefined}
-          onClick={() => onPick(team.id)}
-        >
-          <span className={styles.name}>{team.label}</span>
-          {team.source === 'user' && <span className={styles.count}>yours</span>}
-        </button>
-      ))}
-      {group.errors.length > 0 && <Problems problems={group.errors} />}
-      {onOpenFolder && <OpenFolder onOpen={onOpenFolder} />}
-    </div>
+    </>
   )
 }
 

@@ -116,9 +116,9 @@ describe('TeamList', () => {
     [problem('genshin/x.json', 'JSON: bad'), problem('genshin/y.json', 'steps: bad')]
   )
 
-  it('heads the list with the game name', () => {
+  it('heads the list with the game name as a level-1 heading', () => {
     render(<TeamList group={mixed} onPick={noop} />)
-    expect(screen.getByRole('heading', { name: 'Genshin Impact' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Genshin Impact' })).toBeInTheDocument()
   })
 
   it('renders one button per team, by label, in the order given', () => {
@@ -164,24 +164,10 @@ describe('TeamList', () => {
     expect(screen.getByText('steps: bad')).toBeInTheDocument()
   })
 
-  it('has no back button without onBack', () => {
+  // the back button lives in the app bar or the top row, not in the list
+  it('renders no back button of its own', () => {
     render(<TeamList group={mixed} onPick={noop} />)
     expect(screen.queryByTitle('back to the picker')).not.toBeInTheDocument()
-  })
-
-  it('has a back button before the heading when onBack is given, and clicking calls it', async () => {
-    const onBack = vi.fn()
-    render(<TeamList group={mixed} onPick={noop} onBack={onBack} />)
-    const back = screen.getByTitle('back to the picker')
-    const heading = screen.getByRole('heading', { name: 'Genshin Impact' })
-    expect(back.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    await userEvent.click(back)
-    expect(onBack).toHaveBeenCalledOnce()
-  })
-
-  it('keeps the errors out of the back button, since they are listed right below', () => {
-    render(<TeamList group={mixed} onPick={noop} onBack={noop} />)
-    expect(within(screen.getByTitle('back to the picker')).queryByText(/⚠/)).not.toBeInTheDocument()
   })
 })
 

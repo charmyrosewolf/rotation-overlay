@@ -3,6 +3,7 @@ import { pop } from '../../App.css'
 import type { Team } from '../../data/loadRotations'
 import type { Variant } from '../../data/schema'
 import { cx } from '../../styles/cx'
+import { Heading } from '../heading/Heading'
 import { Tabs } from '../nav/Tabs'
 import * as styles from './TeamView.css'
 import { Tips } from './Tips'
@@ -40,7 +41,7 @@ function Units({ variant, compact }: UnitsProps) {
 export function TeamView({ team, variant, onSelectVariant, compact = false, onEdit }: Props) {
   return (
     <div>
-      <h1 className={styles.heading}>{team.label}</h1>
+      <Heading>{team.label}</Heading>
       {/* nothing to switch between with one variant */}
       {team.variants.length > 1 && (
         <Tabs items={team.variants} activeId={variant.id} onSelect={onSelectVariant} />

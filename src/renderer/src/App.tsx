@@ -66,10 +66,18 @@ export function App() {
 
   // the app bar holds it in the app; a browser has no bar, so it heads the top row
   const onTeam = shown.screen === 'rotation' || shown.screen === 'broken'
-  const backButton = onTeam && <BackButton errorCount={errorCount} onClick={back} />
+  // the teams list shows its game's errors itself, so its back button carries no count
+  const teamsBack = shown.screen === 'teams' && shown.canBack
+  const backButton = onTeam ? (
+    <BackButton errorCount={errorCount} onClick={back} />
+  ) : (
+    teamsBack && <BackButton errorCount={0} onClick={back} />
+  )
 
+  // the pop-out stays on the right, with or without a back button before it
   const pickerTop = !appMode && (
-    <div className={cx(styles.top, styles.end)}>
+    <div className={cx(styles.top, !teamsBack && styles.end)}>
+      {teamsBack && backButton}
       <PopOut />
     </div>
   )
@@ -119,7 +127,6 @@ export function App() {
               group={shown.group}
               activeTeamId={shown.activeTeamId}
               onPick={pickTeam}
-              onBack={shown.canBack ? back : undefined}
               onOpenFolder={appMode ? openFolder : undefined}
             />
           </>

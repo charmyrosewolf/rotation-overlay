@@ -324,6 +324,36 @@ describe('App modes', () => {
     expect(popOut()).not.toBeInTheDocument()
   })
 
+  it('in the app: the teams screen has back in the app bar, with no count, and it goes back', async () => {
+    store('lastTeam', 'wuwa/gone')
+    stubOverlay([alpha, broken('wuwa/broken.json'), skirk])
+    await mountApp()
+    expect(wuwaTeams()).toBeInTheDocument()
+    expect(screen.getAllByTitle('back to the picker')).toHaveLength(1)
+    expect(appBar()?.parentElement).toContainElement(back())
+    expect(back()).not.toHaveTextContent('⚠')
+    await clickBack()
+    expect(gameButtons()).toHaveLength(2)
+  })
+
+  it('in a browser: the teams screen has back first in the top row, pop-out after it', async () => {
+    store('lastTeam', 'wuwa/gone')
+    await mountApp()
+    expect(wuwaTeams()).toBeInTheDocument()
+    expect(appBar()).not.toBeInTheDocument()
+    expect(popOut()?.parentElement?.firstElementChild).toBe(back())
+    expect(back().nextElementSibling).toBe(popOut())
+    await clickBack()
+    expect(gameButtons().length).toBeGreaterThan(1)
+  })
+
+  it('has no back button on the teams screen when there is no games screen to go back to', async () => {
+    stubOverlay([alpha, beta])
+    await mountApp()
+    expect(wuwaTeams()).toBeInTheDocument()
+    expect(screen.queryByTitle('back to the picker')).not.toBeInTheDocument()
+  })
+
   it('in the app: no pop-out on the games or the teams screen either', async () => {
     stubOverlay([alpha, skirk])
     await mountApp()

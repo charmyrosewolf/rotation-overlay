@@ -25,7 +25,7 @@ export const top = style({
   marginBottom: vars.gap
 })
 
-// the picker's row holds only the pop-out, kept on the right where the rotation row has it
+// a picker row with only the pop-out keeps it on the right, where the rotation row has it
 export const end = style({ justifyContent: 'flex-end' })
 
 export const pop = style({
