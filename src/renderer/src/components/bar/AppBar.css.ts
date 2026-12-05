@@ -52,5 +52,15 @@ globalStyle(`${bar} button`, {
   // the UA's button font family: the glyphs are sized for it; the page's font stack adds 2px
   fontFamily: 'Arial, sans-serif',
   fontSize: '14px',
-  cursor: 'pointer'
+  cursor: 'pointer',
+  // 24px click target; min width so the back button can grow for its badge
+  height: '24px',
+  minWidth: '24px',
+  padding: '0 4px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flex: 'none',
+  // the sliders already take the free space
+  marginLeft: 0
 })
