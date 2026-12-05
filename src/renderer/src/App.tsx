@@ -99,6 +99,7 @@ export function App() {
             {pickerTop}
             <TeamList
               group={shown.group}
+              activeTeamId={shown.activeTeamId}
               onPick={pickTeam}
               onBack={shown.canBack ? back : undefined}
             />

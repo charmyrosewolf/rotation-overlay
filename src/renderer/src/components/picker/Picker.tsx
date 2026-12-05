@@ -1,4 +1,5 @@
 import type { FileProblem, GameGroup } from '../../data/loadRotations'
+import { cx } from '../../styles/cx'
 import { FileError } from '../rotation/FileError'
 import * as styles from './Picker.css'
 
@@ -45,9 +46,14 @@ export function GameList({ games, other, onPick }: GameListProps) {
   )
 }
 
-type TeamListProps = { group: GameGroup; onPick(teamId: string): void; onBack?: () => void }
+type TeamListProps = {
+  group: GameGroup
+  activeTeamId?: string
+  onPick(teamId: string): void
+  onBack?: () => void
+}
 
-export function TeamList({ group, onPick, onBack }: TeamListProps) {
+export function TeamList({ group, activeTeamId, onPick, onBack }: TeamListProps) {
   return (
     <div className={styles.picker}>
       <div className={styles.head}>
@@ -59,7 +65,8 @@ export function TeamList({ group, onPick, onBack }: TeamListProps) {
         <button
           key={team.id}
           type="button"
-          className={styles.item}
+          className={cx(styles.item, team.id === activeTeamId && styles.active)}
+          aria-current={team.id === activeTeamId ? 'true' : undefined}
           onClick={() => onPick(team.id)}
         >
           <span className={styles.name}>{team.label}</span>

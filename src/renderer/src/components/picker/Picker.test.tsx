@@ -134,6 +134,20 @@ describe('TeamList', () => {
     expect(screen.getByRole('button', { name: long })).toHaveTextContent(long)
   })
 
+  it('marks only the active team with aria-current', () => {
+    render(<TeamList group={mixed} activeTeamId="genshin/a" onPick={noop} />)
+    expect(screen.getByRole('button', { name: 'Alpha team' })).toHaveAttribute(
+      'aria-current',
+      'true'
+    )
+    expect(screen.getByRole('button', { name: long })).not.toHaveAttribute('aria-current')
+  })
+
+  it('marks no team when none is remembered', () => {
+    render(<TeamList group={mixed} onPick={noop} />)
+    for (const b of screen.getAllByRole('button')) expect(b).not.toHaveAttribute('aria-current')
+  })
+
   it('calls onPick with the id of the clicked team', async () => {
     const onPick = vi.fn()
     render(<TeamList group={mixed} onPick={onPick} />)

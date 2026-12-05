@@ -22,6 +22,9 @@ export const item = style({
   cursor: 'pointer'
 })
 
+// the last team opened; same outline as a marked unit card
+export const active = style({ outline: `2px solid ${vars.chip.lib}` })
+
 export const name = style({ flex: 1, minWidth: 0, overflowWrap: 'anywhere' })
 
 export const count = style({

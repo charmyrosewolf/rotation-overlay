@@ -59,6 +59,8 @@ filename is the members; neither is repeated inside the file.
 
 - The picker lists games by folder, then a game's teams by `order`, then filename. The first
   variant is the default; a team with one variant shows no variant tabs.
+  Give a carry's teams neighbouring `order`s so they sit together; the team last opened in a game
+  is outlined in its list.
 - Chip `type` must be one of the file's game's types (the game is the folder):
 
   | game | type | legend label | default key |

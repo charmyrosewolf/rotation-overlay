@@ -13,7 +13,7 @@ import { isString, isStringRecord, useStoredState } from './useStoredState'
 
 export type Shown =
   | { screen: 'games'; games: GameGroup[]; other: FileProblem[] }
-  | { screen: 'teams'; group: GameGroup; canBack: boolean }
+  | { screen: 'teams'; group: GameGroup; canBack: boolean; activeTeamId?: string }
   | { screen: 'rotation'; team: Team; variant: Variant }
   | { screen: 'broken'; teamId: string; problem: FileProblem }
 
@@ -32,16 +32,17 @@ const findProblem = (loaded: Loaded, id: string) =>
 
 // With one game and no Other, the games step would offer a single choice, so it is
 // skipped, and no teams screen goes back to it. `game` unset, or not present, is the games step.
-function picker(loaded: Loaded, game?: string): Shown {
+function picker(loaded: Loaded, game?: string, teamByGame: Ids = {}): Shown {
   const { games, other } = groupByGame(loaded)
   const skip = games.length === 1 && other.length === 0
   const group = skip ? games[0] : games.find((g) => g.id === game)
-  return group ? { screen: 'teams', group, canBack: !skip } : { screen: 'games', games, other }
+  if (!group) return { screen: 'games', games, other }
+  return { screen: 'teams', group, canBack: !skip, activeTeamId: teamByGame[group.id] }
 }
 
-function resolve(view: View, loaded: Loaded, variantByTeam: Ids): Shown {
+function resolve(view: View, loaded: Loaded, variantByTeam: Ids, teamByGame: Ids): Shown {
   if (view.screen === 'games') return picker(loaded)
-  if (view.screen === 'teams') return picker(loaded, view.game)
+  if (view.screen === 'teams') return picker(loaded, view.game, teamByGame)
   const id = view.teamId
   const team = findTeam(loaded, id)
   if (team) {
@@ -51,7 +52,7 @@ function resolve(view: View, loaded: Loaded, variantByTeam: Ids): Shown {
   }
   const problem = findProblem(loaded, id)
   if (problem) return { screen: 'broken', teamId: id, problem }
-  return picker(loaded, folderOf(id))
+  return picker(loaded, folderOf(id), teamByGame)
 }
 
 export function useNavigation(loaded: Loaded): {
@@ -70,7 +71,7 @@ export function useNavigation(loaded: Loaded): {
   const [view, setView] = useState<View>(() =>
     lastTeam ? { screen: 'rotation', teamId: lastTeam } : GAMES
   )
-  const shown = resolve(view, loaded, variantByTeam)
+  const shown = resolve(view, loaded, variantByTeam, teamByGame)
 
   const isListed = (id: string) =>
     findTeam(loaded, id) !== undefined || findProblem(loaded, id) !== undefined
