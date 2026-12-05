@@ -22,6 +22,7 @@ function Units({ variant }: UnitsProps) {
         <UnitCard
           key={i}
           unit={unit}
+          position={i + 1}
           marked={marked === i}
           onClick={() => setMarked(i)}
         />

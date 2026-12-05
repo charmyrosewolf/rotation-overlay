@@ -82,7 +82,7 @@ describe('App launch', () => {
     stubOverlay([alpha, beta])
     await mountApp()
     expect(variantTab('Practice')).toHaveAttribute('aria-pressed', 'true')
-    expect(unitNames()).toEqual(['🌀 B2'])
+    expect(unitNames()).toEqual(['1🌀 B2'])
   })
 
   it("opens the stored team's game's teams when the team is gone", async () => {
@@ -100,7 +100,7 @@ describe('App launch', () => {
     stubOverlay([alpha, beta])
     await mountApp()
     expect(variantTab('Standard')).toHaveAttribute('aria-pressed', 'true')
-    expect(unitNames()).toEqual(['🌀 B1'])
+    expect(unitNames()).toEqual(['1🌀 B1'])
   })
 
   // the picker lists the same error, so the back button tells the two screens apart
@@ -132,11 +132,11 @@ describe('App navigation', () => {
     await clickBack()
     await pick('Delta')
     expect(variantTab('Standard')).toHaveAttribute('aria-pressed', 'true')
-    expect(unitNames()).toEqual(['🌀 D1'])
+    expect(unitNames()).toEqual(['1🌀 D1'])
     await clickBack()
     await pick('Beta')
     expect(variantTab('Practice')).toHaveAttribute('aria-pressed', 'true')
-    expect(unitNames()).toEqual(['🌀 B2'])
+    expect(unitNames()).toEqual(['1🌀 B2'])
   })
 
   it('picking Genshin then a team shows the Genshin legend', async () => {
@@ -144,7 +144,7 @@ describe('App navigation', () => {
     await mountApp()
     await pick(/Genshin Impact/)
     await pick('Skirk')
-    expect(unitNames()).toEqual(['🌀 S1'])
+    expect(unitNames()).toEqual(['1🌀 S1'])
     expect(screen.getByText('Burst')).toBeInTheDocument()
     expect(screen.queryByText('Lib')).not.toBeInTheDocument()
   })
@@ -187,7 +187,7 @@ describe('App pushes', () => {
     await pick('Beta')
     push([alpha, gamma])
     push([alpha, beta, gamma])
-    expect(unitNames()).toEqual(['🌀 B1'])
+    expect(unitNames()).toEqual(['1🌀 B1'])
   })
 
   // gamma moves in front and practice moves down a slot, so a pick held by position drifts;
@@ -210,13 +210,13 @@ describe('App pushes', () => {
     push([gammaFirst, alpha, betaEdited])
     expect(variantTab('Extra')).toBeInTheDocument() // the edited file is the one shown
     expect(variantTab('Practice')).toHaveAttribute('aria-pressed', 'true')
-    expect(unitNames()).toEqual(['🌀 B2'])
+    expect(unitNames()).toEqual(['1🌀 B2'])
   })
 })
 
 describe('App keys', () => {
   const card = (unit: string) =>
-    screen.getByRole('heading', { name: `🌀 ${unit}` }).closest('section') as HTMLElement
+    screen.getByRole('heading', { name: new RegExp(`🌀 ${unit}$`) }).closest('section') as HTMLElement
   const keyed = rotation('wuwa', 'keyed', {
     label: 'Keyed',
     variants: [
@@ -266,7 +266,7 @@ describe('App rotation screen', () => {
     store('lastTeam', 'wuwa/alpha')
     stubOverlay([alpha, beta, gamma])
     await mountApp()
-    expect(unitNames()).toEqual(['🌀 A1'])
+    expect(unitNames()).toEqual(['1🌀 A1'])
     expect(screen.queryByRole('button', { name: 'Beta' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Gamma' })).not.toBeInTheDocument()
   })
@@ -275,7 +275,7 @@ describe('App rotation screen', () => {
     store('lastTeam', 'wuwa/alpha')
     stubOverlay([alpha, broken('wuwa/broken.json')])
     await mountApp()
-    expect(unitNames()).toEqual(['🌀 A1'])
+    expect(unitNames()).toEqual(['1🌀 A1'])
     expect(screen.queryByText('wuwa/broken.json')).not.toBeInTheDocument()
   })
 
@@ -345,7 +345,7 @@ describe('App collapse', () => {
     vi.spyOn(document.body, 'getBoundingClientRect').mockReturnValue({ height: 33.2 } as DOMRect)
     await collapse()
     expect(overlay.collapse).toHaveBeenCalledExactlyOnceWith(34)
-    expect(screen.getByRole('heading', { name: '🌀 A1', hidden: true })).not.toBeVisible()
+    expect(screen.getByRole('heading', { name: /🌀 A1$/u, hidden: true })).not.toBeVisible()
   })
 
   // the page's body background keys off this class
@@ -372,7 +372,7 @@ describe('App collapse', () => {
     await mountApp()
     const markedFlags = () =>
       Array.from(document.querySelectorAll('section')).map((s) => s.classList.contains(marked))
-    await userEvent.click(screen.getByRole('heading', { name: '🌀 D2' }))
+    await userEvent.click(screen.getByRole('heading', { name: /🌀 D2$/u }))
     expect(markedFlags()).toEqual([false, true])
     await collapse()
     await userEvent.click(screen.getByTitle('expand'))

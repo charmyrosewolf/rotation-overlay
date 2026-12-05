@@ -5,7 +5,7 @@ import { ELEMENTS } from '../../data/games'
 import type { Unit } from '../../data/schema'
 import { block } from './Note.css'
 import { UnitCard } from './UnitCard'
-import { card as cardClass, edge, marked } from './UnitCard.css'
+import { card as cardClass, edge, marked, position } from './UnitCard.css'
 
 const unit: Unit = {
   icon: '🌀',
@@ -24,6 +24,7 @@ const bare: Unit = { icon: '🍃', name: 'Denia', steps: [[{ type: 'move', label
 type Props = Parameters<typeof UnitCard>[0]
 const props = (over: Partial<Props> = {}): Props => ({
   unit,
+  position: 1,
   marked: false,
   onClick: () => {},
   ...over
@@ -40,10 +41,26 @@ describe('UnitCard', () => {
     expect(rows.map((r) => r.children[1]?.textContent)).toEqual(['Skill', 'Forte', 'Liberation'])
   })
 
+  it('shows the unit position before the icon, for any unit', () => {
+    mount({ unit: { ...bare, name: 'Loop' }, position: 4 })
+    const h2 = screen.getByRole('heading', { level: 2 })
+    expect(h2.firstElementChild?.firstElementChild).toHaveClass(position)
+    expect(h2.firstElementChild?.firstElementChild?.textContent).toBe('4')
+    expect(h2.textContent).toBe('4🍃 Loop')
+  })
+
+  it('draws no step number for a unit with a single step', () => {
+    mount({ unit: bare })
+    const rows = screen.getAllByRole('listitem')
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.firstElementChild?.textContent).toBe('Dash')
+  })
+
   it('puts icon and name in the h2 with the summary small beside it', () => {
     mount()
     const h2 = screen.getByRole('heading', { level: 2 })
     expect(h2.textContent).toContain('🌀 Chisa — opener')
+    expect(h2.textContent?.startsWith('1🌀')).toBe(true)
     expect(within(h2).getByText('cut, ult, snip, forte').tagName).toBe('SMALL')
   })
 
@@ -57,7 +74,7 @@ describe('UnitCard', () => {
   it('draws no summary and no trailing note for a unit without them', () => {
     const { container } = mount({ unit: bare })
     const h2 = screen.getByRole('heading', { level: 2 })
-    expect(h2.textContent).toBe('🍃 Denia')
+    expect(h2.textContent).toBe('1🍃 Denia')
     expect(h2.querySelectorAll('small')).toHaveLength(0)
     // h2 + the rows, nothing after
     expect(card(container).children).toHaveLength(2)

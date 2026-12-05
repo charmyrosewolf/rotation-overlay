@@ -17,6 +17,12 @@ describe('StepRow', () => {
     expect(parts).toEqual(['3', 'Skill', 'then', 'Basic'])
   })
 
+  it('draws no number, and no empty column, without n', () => {
+    const { container } = render(<StepRow step={step} />)
+    const parts = Array.from(container.firstElementChild!.children).map((c) => c.textContent)
+    expect(parts).toEqual(['Skill', 'then', 'Basic'])
+  })
+
   it('draws an inline note, not a block one', () => {
     render(<StepRow step={step} n={1} />)
     expect(screen.getByText('then')).not.toHaveClass(block)

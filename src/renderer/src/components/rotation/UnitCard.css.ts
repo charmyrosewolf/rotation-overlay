@@ -36,6 +36,8 @@ export const title = style({
   fontSize: '15px'
 })
 
+export const position = style({ marginRight: '6px', color: vars.dim })
+
 export const summary = style({
   color: vars.dim,
   fontWeight: 400,

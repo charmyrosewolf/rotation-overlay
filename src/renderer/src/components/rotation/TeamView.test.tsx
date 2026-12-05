@@ -48,7 +48,7 @@ const props = (over: Partial<Props> = {}): Props => ({
 const cards = (c: HTMLElement) => Array.from(c.querySelectorAll('section'))
 const markedFlags = (c: HTMLElement) => cards(c).map((s) => s.classList.contains(marked))
 const clickUnit = (name: string) =>
-  userEvent.click(screen.getByRole('heading', { name: `🌀 ${name}` }))
+  userEvent.click(screen.getByRole('heading', { name: new RegExp(`🌀 ${name}$`) }))
 const tipsEl = (c: HTMLElement) => c.querySelector(`.${tips}`)
 
 describe('TeamView variants', () => {
@@ -75,10 +75,10 @@ describe('TeamView variants', () => {
   it("shows the active variant's units, in order", () => {
     const { container, rerender } = render(<TeamView {...props()} />)
     const names = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(names()).toEqual(['🌀 One', '🌀 Two', '🌀 Three'])
+    expect(names()).toEqual(['1🌀 One', '2🌀 Two', '3🌀 Three'])
     expect(cards(container)).toHaveLength(3)
     rerender(<TeamView {...props({ variant: practice })} />)
-    expect(names()).toEqual(['🌀 Four', '🌀 Five'])
+    expect(names()).toEqual(['1🌀 Four', '2🌀 Five'])
   })
 
   it('presses the tab of the variant it is given', () => {
